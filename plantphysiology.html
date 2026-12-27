@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Physiology | NCERT Classes 8–10</title>
+
+  <style>
+    :root {
+      --ink: #1d2a44;
+      --muted: #68758c;
+      --blue: #3478e5;
+      --blue-dark: #215fc4;
+      --line: #e4eaf3;
+      --green: #18885c;
+      --green-soft: #e7f7ef;
+      --red: #c74646;
+      --red-soft: #fff0ef;
+      --shadow: 0 16px 42px rgba(40, 65, 105, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 0%, #eaf3ff 0, transparent 31rem),
+        linear-gradient(180deg, #f6f9ff 0%, #f7f8fc 45%, #f2f5fa 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 30px auto 42px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 52px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      background: linear-gradient(125deg, #e7f3ff 0%, #e8edff 53%, #f1edff 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -55px;
+      bottom: -160px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(86, 122, 201, 0.12);
+      border-radius: 50%;
+      content: "";
+      box-shadow:
+        0 0 0 34px rgba(86, 122, 201, 0.035),
+        0 0 0 70px rgba(86, 122, 201, 0.025);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      color: #4269a7;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4c87e8;
+      box-shadow: 0 0 0 5px rgba(76, 135, 232, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      color: #172640;
+      font-size: clamp(2.2rem, 6vw, 4.1rem);
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+
+    h1 span {
+      color: #3877db;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: #52627d;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      line-height: 1.7;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    .hero-chip {
+      padding: 8px 12px;
+      border: 1px solid rgba(71, 108, 176, 0.15);
+      border-radius: 999px;
+      color: #385c96;
+      background: rgba(255, 255, 255, 0.64);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    main {
+      margin-top: 22px;
+    }
+
+    .scope-note {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border: 1px solid #dce7f9;
+      border-radius: 17px;
+      color: #405473;
+      background: #f0f6ff;
+      line-height: 1.55;
+    }
+
+    .scope-icon {
+      display: grid;
+      flex: 0 0 27px;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: #5388dc;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .scope-note strong {
+      color: #244b85;
+    }
+
+    .filter-card,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-card {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(155px, 0.75fr);
+      gap: 13px;
+      align-items: end;
+      margin-bottom: 20px;
+      padding: 18px;
+    }
+
+    .filter-field label {
+      display: block;
+      margin: 0 0 7px;
+      color: #596880;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .filter-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 36px 10px 12px;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fbfcfe;
+      cursor: pointer;
+    }
+
+    .filter-field select:focus {
+      border-color: #77a4eb;
+      box-shadow: 0 0 0 3px rgba(74, 132, 225, 0.14);
+    }
+
+    .showing-count {
+      align-self: center;
+      justify-self: end;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-card {
+      min-width: 0;
+      padding: clamp(20px, 3vw, 30px);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .question-count {
+      margin: 0 0 11px;
+      color: #77839a;
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #48617f;
+      background: #f0f4f9;
+      font-size: 0.73rem;
+      font-weight: 750;
+    }
+
+    .tag.grade {
+      color: #385f9f;
+      background: #eaf2ff;
+    }
+
+    .tag.topic {
+      color: #62549a;
+      background: #f0edff;
+    }
+
+    .tag.difficulty.easy {
+      color: #14734d;
+      background: #e7f7ef;
+    }
+
+    .tag.difficulty.moderate {
+      color: #9b6716;
+      background: #fff4dc;
+    }
+
+    .serial {
+      display: grid;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid #dce8fb;
+      border-radius: 15px;
+      color: #3972cd;
+      background: #f0f6ff;
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .question-text {
+      margin: 0 0 21px;
+      color: #1b2942;
+      font-size: clamp(1.15rem, 2.5vw, 1.48rem);
+      letter-spacing: -0.02em;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      width: 100%;
+      min-height: 57px;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border: 1px solid #e1e7f0;
+      border-radius: 14px;
+      color: #33425c;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+
+    .option:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #93b4ec;
+      background: #f8fbff;
+    }
+
+    .option:focus-visible,
+    .nav-button:focus-visible,
+    .map-button:focus-visible,
+    .utility-button:focus-visible {
+      outline: 3px solid rgba(65, 126, 223, 0.28);
+      outline-offset: 2px;
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: grid;
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 9px;
+      color: #64738b;
+      background: #f0f3f8;
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .option-mark {
+      flex: 0 0 22px;
+      color: transparent;
+      font-size: 1rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .option.correct {
+      border-color: #83d3aa;
+      color: #166a49;
+      background: var(--green-soft);
+    }
+
+    .option.correct .option-letter {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .option.correct .option-mark {
+      color: var(--green);
+    }
+
+    .option.incorrect {
+      border-color: #f0a09b;
+      color: #9c3030;
+      background: var(--red-soft);
+    }
+
+    .option.incorrect .option-letter {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .option.incorrect .option-mark {
+      color: var(--red);
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      line-height: 1.55;
+    }
+
+    .feedback.good {
+      border-color: #c5ead5;
+      color: #236647;
+      background: #effaf4;
+    }
+
+    .feedback.bad {
+      border-color: #f1d0ce;
+      color: #813d3a;
+      background: #fff6f5;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .feedback p {
+      margin: 0;
+      font-size: 0.93rem;
+    }
+
+    .source-line {
+      margin-top: 15px;
+      color: #8490a2;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 25px;
+      padding-top: 19px;
+      border-top: 1px solid #edf0f5;
+    }
+
+    .nav-button,
+    .utility-button {
+      min-height: 43px;
+      padding: 10px 15px;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      color: #40516c;
+      background: #fff;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-button:hover:not(:disabled),
+    .utility-button:hover {
+      transform: translateY(-1px);
+      border-color: #a9c2e9;
+      background: #f5f9ff;
+    }
+
+    .nav-button.primary,
+    .utility-button.primary {
+      border-color: var(--blue);
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .nav-button.primary:hover:not(:disabled),
+    .utility-button.primary:hover {
+      border-color: var(--blue-dark);
+      background: var(--blue-dark);
+    }
+
+    .nav-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      border: 1px dashed #cbd7e8;
+      border-radius: 16px;
+      color: var(--muted);
+      background: #fafcff;
+      text-align: center;
+    }
+
+    .side-column {
+      display: grid;
+      gap: 17px;
+    }
+
+    .side-card {
+      padding: 20px;
+    }
+
+    .side-title {
+      margin: 0 0 15px;
+      color: #24334d;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      color: #6d7b91;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      overflow: hidden;
+      height: 10px;
+      border-radius: 999px;
+      background: #edf1f7;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4c91ea, #5d76dc);
+      transition: width 0.25s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .stat {
+      padding: 11px 8px;
+      border-radius: 12px;
+      background: #f6f8fc;
+      text-align: center;
+    }
+
+    .stat-value {
+      display: block;
+      color: #273752;
+      font-size: 1.08rem;
+      font-weight: 850;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 3px;
+      color: #7b8799;
+      font-size: 0.69rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .map-button {
+      min-width: 0;
+      aspect-ratio: 1 / 1;
+      border: 1px solid #e1e7f0;
+      border-radius: 10px;
+      color: #617089;
+      background: #fafbfd;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .map-button:hover {
+      border-color: #8aafe9;
+    }
+
+    .map-button.current {
+      outline: 2px solid #4c87e8;
+      outline-offset: 1px;
+      color: #245ba7;
+      background: #eaf2ff;
+    }
+
+    .map-button.correct {
+      border-color: #b9e5cb;
+      color: #16734b;
+      background: #eaf8f0;
+    }
+
+    .map-button.wrong {
+      border-color: #f0c5c1;
+      color: #a33b37;
+      background: #fff0ee;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 13px;
+      color: #7c8799;
+      font-size: 0.72rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d9e0eb;
+    }
+
+    .legend-dot.green {
+      background: #42b67b;
+    }
+
+    .legend-dot.red {
+      background: #dc6962;
+    }
+
+    .utility-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .utility-button {
+      padding-inline: 9px;
+      font-size: 0.82rem;
+    }
+
+    .utility-button.full {
+      grid-column: 1 / -1;
+    }
+
+    .summary-box {
+      padding: 19px;
+      border: 1px solid #d8e5fc;
+      border-radius: 17px;
+      color: #36537f;
+      background: linear-gradient(140deg, #f0f6ff, #f7f5ff);
+    }
+
+    .summary-box h2 {
+      margin: 0 0 7px;
+      color: #244c85;
+      font-size: 1rem;
+    }
+
+    .summary-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 15px 4px 0;
+      color: #78859a;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    footer strong {
+      color: #50627e;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .side-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .summary-box {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .page {
+        width: min(100% - 20px, 600px);
+        margin-top: 10px;
+      }
+
+      .hero {
+        border-radius: 22px;
+      }
+
+      .filter-card {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+      }
+
+      .showing-count {
+        justify-self: start;
+        text-align: left;
+      }
+
+      .side-column {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-box {
+        grid-column: auto;
+      }
+
+      .quiz-card {
+        padding: 18px;
+      }
+
+      .question-header {
+        margin-bottom: 19px;
+      }
+
+      .map-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+
+      .nav-button {
+        padding-inline: 12px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .filter-card {
+        grid-template-columns: 1fr;
+      }
+
+      .showing-count {
+        align-self: start;
+      }
+
+      .map-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .nav-controls {
+        gap: 8px;
+      }
+
+      .nav-button {
+        padding-inline: 9px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          NCERT-only practice · Classes VIII–X
+        </p>
+
+        <h1>Plant <span>Physiology</span></h1>
+
+        <p class="hero-description">
+          Practise school-level questions on plant tissues, photosynthesis,
+          transport, respiration, plant responses, crop management and flowering
+          plant reproduction.
+        </p>
+
+        <div class="hero-chips">
+          <span class="hero-chip">50 fresh MCQs</span>
+          <span class="hero-chip">Easy to moderate</span>
+          <span class="hero-chip">Instant explanations</span>
+          <span class="hero-chip">Works offline</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="scope-note">
+        <span class="scope-icon" aria-hidden="true">i</span>
+        <div>
+          <strong>Scope note:</strong> NCERT Classes 8–10 do not have one chapter
+          titled <em>Plant Physiology</em>. This quiz draws on related topics from
+          <em>Crop Production and Management</em>, <em>Tissues</em>,
+          <em>Life Processes</em>, <em>Control and Coordination</em> and
+          <em>How do Organisms Reproduce?</em> It avoids Class 11-level content.
+        </div>
+      </div>
+
+      <section class="filter-card" aria-label="Question filters">
+        <div class="filter-field">
+          <label for="classFilter">NCERT class</label>
+          <select id="classFilter">
+            <option value="all">All classes</option>
+            <option value="Class VIII">Class VIII</option>
+            <option value="Class IX">Class IX</option>
+            <option value="Class X">Class X</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="topicFilter">Topic</label>
+          <select id="topicFilter">
+            <option value="all">All topics</option>
+            <option value="Plant tissues">Plant tissues</option>
+            <option value="Photosynthesis &amp; nutrition">Photosynthesis &amp; nutrition</option>
+            <option value="Transport &amp; transpiration">Transport &amp; transpiration</option>
+            <option value="Plant respiration">Plant respiration</option>
+            <option value="Plant movement &amp; hormones">Plant movement &amp; hormones</option>
+            <option value="Crop &amp; soil management">Crop &amp; soil management</option>
+            <option value="Flowering plant reproduction">Flowering plant reproduction</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="difficultyFilter">Difficulty</label>
+          <select id="difficultyFilter">
+            <option value="all">All levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Moderate">Moderate</option>
+          </select>
+        </div>
+
+        <div class="showing-count" id="showingCount" aria-live="polite"></div>
+      </section>
+
+      <div class="main-grid">
+        <section class="panel quiz-card" aria-label="Plant physiology quiz">
+          <div class="question-header">
+            <div>
+              <p class="question-count" id="questionCount">Question 1 of 50</p>
+              <div class="tag-row">
+                <span class="tag grade" id="gradeTag"></span>
+                <span class="tag topic" id="topicTag"></span>
+                <span class="tag difficulty easy" id="difficultyTag"></span>
+              </div>
+            </div>
+
+            <div class="serial" id="serialNumber" aria-label="Question number">Q1</div>
+          </div>
+
+          <div id="questionView">
+            <h2 class="question-text" id="questionText"></h2>
+            <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            <div class="source-line" id="sourceLine"></div>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            No questions match those filters. Try changing one of the selections above.
+          </div>
+
+          <div class="nav-controls">
+            <button class="nav-button" id="previousButton" type="button">← Previous</button>
+            <button class="nav-button primary" id="nextButton" type="button">Next →</button>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel side-card" aria-label="Quiz progress">
+            <h2 class="side-title">Your progress</h2>
+
+            <div class="progress-head">
+              <span id="answeredLabel">0 / 50 answered</span>
+              <span id="accuracyLabel">0% correct</span>
+            </div>
+
+            <div class="progress-track" aria-label="Quiz completion">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat">
+                <span class="stat-value" id="answeredStat">0</span>
+                <span class="stat-label">Answered</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="correctStat">0</span>
+                <span class="stat-label">Correct</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="remainingStat">50</span>
+                <span class="stat-label">Left</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel side-card" aria-label="Question map">
+            <h2 class="side-title">Question map</h2>
+            <div class="map-grid" id="questionMap"></div>
+
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-dot"></span>Not answered</span>
+              <span class="legend-item"><span class="legend-dot green"></span>Correct</span>
+              <span class="legend-item"><span class="legend-dot red"></span>Incorrect</span>
+            </div>
+          </section>
+
+          <section class="panel side-card" aria-label="Quiz controls">
+            <h2 class="side-title">Quiz controls</h2>
+            <div class="utility-row">
+              <button class="utility-button" id="shuffleButton" type="button">Shuffle order</button>
+              <button class="utility-button" id="resetButton" type="button">Reset quiz</button>
+              <button class="utility-button primary full" id="finishButton" type="button">
+                View summary
+              </button>
+            </div>
+          </section>
+
+          <section class="summary-box" id="summaryBox" aria-live="polite" hidden>
+            <h2 id="summaryTitle">Practice summary</h2>
+            <p id="summaryText"></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <strong>Reference scope:</strong> NCERT Science textbooks for Classes VIII–X.
+      Chapter references appear with each question. These are original practice
+      questions, not official NCERT questions.
+    </footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        grade: "Class IX",
+        topic: "Plant tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which plant tissue has cells that divide actively and help the plant grow?",
+        options: ["Epidermal tissue", "Meristematic tissue", "Sclerenchyma", "Phloem"],
+        answer: 1,
+        explanation: "Meristematic tissue contains actively dividing cells that produce new cells for plant growth."
+      },
+      {
+        grade: "Class IX",
+        topic: "Plant tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "What is the main role of the apical meristem at the tips of roots and shoots?",
+        options: [
+          "Increasing the length of roots and shoots",
+          "Transporting food",
+          "Preventing water loss",
+          "Producing pollen"
+        ],
+        answer: 0,
+        explanation: "Apical meristems are at root and shoot tips and help the plant grow in length."
+      },
+      {
+        grade: "Class IX",
+        topic: "Plant tissues",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which meristem is mainly responsible for increasing the girth of a plant?",
+        options: [
+          "Apical meristem",
+          "Intercalary meristem",
+          "Lateral meristem",
+          "Epidermis"
+        ],
+        answer: 2,
+        explanation: "Lateral meristems add cells that increase the thickness or girth of a plant."
+      },
+      {
+        grade: "Class IX",
+        topic: "Plant tissues",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Where is intercalary meristem commonly found?",
+        options: [
+          "At the base of leaves or near nodes",
+          "Only in the centre of a flower",
+          "Inside the seed coat",
+          "Only in the root cap"
+        ],
+        answer: 0,
+        explanation: "Intercalary meristems occur near nodes or at the bases of leaves and help with growth in length."
+      },
+      {
+        grade: "Class IX",
+        topic: "Plant tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which plant tissue transports water and minerals from the roots?",
+        options: ["Phloem", "Xylem", "Epidermis", "Cork"],
+        answer: 1,
+        explanation: "Xylem transports water and dissolved minerals from the roots to other parts of the plant."
+      },
+      {
+        grade: "Class IX",
+        topic: "Plant tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which tissue transports food made by the plant?",
+        options: ["Xylem", "Phloem", "Sclerenchyma", "Epidermis"],
+        answer: 1,
+        explanation: "Phloem transports food from the leaves to other parts of the plant."
+      },
+      {
+        grade: "Class IX",
+        topic: "Plant tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "What is a major function of the epidermis in a plant?",
+        options: [
+          "It forms a protective outer covering.",
+          "It carries messages to the roots.",
+          "It makes blood cells.",
+          "It transports food through the plant."
+        ],
+        answer: 0,
+        explanation: "The epidermis covers plant parts and helps protect them from injury and water loss."
+      },
+      {
+        grade: "Class IX",
+        topic: "Plant tissues",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which tissue has thick-walled cells and helps provide mechanical strength to a plant?",
+        options: ["Parenchyma", "Sclerenchyma", "Phloem", "Meristematic tissue"],
+        answer: 1,
+        explanation: "Sclerenchyma cells have thick walls and provide strength and support."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Which two raw materials do green plants use during photosynthesis?",
+        options: [
+          "Carbon dioxide and water",
+          "Oxygen and glucose",
+          "Nitrogen and oxygen",
+          "Protein and water"
+        ],
+        answer: 0,
+        explanation: "Plants use carbon dioxide and water to make carbohydrates during photosynthesis."
+      },
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "What is the role of chlorophyll in photosynthesis?",
+        options: [
+          "It absorbs light energy.",
+          "It absorbs minerals from the soil.",
+          "It transports food through the plant.",
+          "It releases water from the roots."
+        ],
+        answer: 0,
+        explanation: "Chlorophyll absorbs light energy that plants use during photosynthesis."
+      },
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Which solution is used to test a leaf for starch?",
+        options: ["Iodine solution", "Limewater", "Salt solution", "Vinegar"],
+        answer: 0,
+        explanation: "Iodine solution is used to test whether starch is present in a leaf."
+      },
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "What colour indicates the presence of starch when iodine is added to a leaf?",
+        options: ["Blue-black", "Bright red", "Yellow", "Colourless"],
+        answer: 0,
+        explanation: "Iodine turns blue-black when starch is present."
+      },
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "In the starch test, why is a leaf boiled in alcohol before iodine is added?",
+        options: [
+          "To remove chlorophyll",
+          "To add starch to the leaf",
+          "To make the leaf produce oxygen",
+          "To dissolve the cell wall"
+        ],
+        answer: 0,
+        explanation: "Alcohol removes chlorophyll, making the iodine colour change easier to see."
+      },
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "In a leaf experiment, part of a leaf is covered and the plant is placed in sunlight. The uncovered part tests positive for starch but the covered part does not. What does this show?",
+        options: [
+          "Light is needed for photosynthesis.",
+          "Roots make starch in darkness.",
+          "Oxygen prevents starch formation.",
+          "Water is not needed by plants."
+        ],
+        answer: 0,
+        explanation: "The exposed part received light and formed starch, showing that light is needed for photosynthesis."
+      },
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Which gas is released during photosynthesis?",
+        options: ["Oxygen", "Nitrogen", "Methane", "Hydrogen"],
+        answer: 0,
+        explanation: "Oxygen is released during photosynthesis."
+      },
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Through which openings does carbon dioxide mainly enter a leaf?",
+        options: ["Stomata", "Villi", "Nephrons", "Alveoli"],
+        answer: 0,
+        explanation: "Stomata are small openings in the leaf surface through which gases can move."
+      },
+      {
+        grade: "Class X",
+        topic: "Photosynthesis & nutrition",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "What can a plant do with extra glucose produced during photosynthesis?",
+        options: [
+          "Convert it into starch for storage.",
+          "Convert it into oxygen for storage.",
+          "Use it to make soil.",
+          "Change it into minerals."
+        ],
+        answer: 0,
+        explanation: "Plants can convert extra glucose into starch and store it."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Transport & transpiration",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Which tissue carries water and minerals from the roots towards the leaves?",
+        options: ["Phloem", "Xylem", "Epidermis", "Cork"],
+        answer: 1,
+        explanation: "Xylem carries water and dissolved minerals from the roots through the plant."
+      },
+      {
+        grade: "Class X",
+        topic: "Transport & transpiration",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Which tissue transports soluble food from leaves to other parts of a plant?",
+        options: ["Xylem", "Phloem", "Sclerenchyma", "Epidermis"],
+        answer: 1,
+        explanation: "Phloem transports soluble products of photosynthesis, such as sugars, to other parts of the plant."
+      },
+      {
+        grade: "Class X",
+        topic: "Transport & transpiration",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "What is the movement of soluble products of photosynthesis through phloem called?",
+        options: ["Transpiration", "Translocation", "Pollination", "Germination"],
+        answer: 1,
+        explanation: "The movement of soluble products of photosynthesis through phloem is called translocation and requires energy."
+      },
+      {
+        grade: "Class X",
+        topic: "Transport & transpiration",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "How can food move through phloem in a plant?",
+        options: [
+          "Only upwards",
+          "Only downwards",
+          "Upwards or downwards, depending on the plant's needs",
+          "Only from roots to leaves"
+        ],
+        answer: 2,
+        explanation: "Phloem can transport food in different directions, depending on where it is needed."
+      },
+      {
+        grade: "Class X",
+        topic: "Transport & transpiration",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "What is transpiration?",
+        options: [
+          "Loss of water as vapour from the aerial parts of a plant",
+          "Movement of food from leaves to roots",
+          "Absorption of minerals by flowers",
+          "Release of seeds from a fruit"
+        ],
+        answer: 0,
+        explanation: "Transpiration is the loss of water in the form of vapour from the aerial parts of a plant."
+      },
+      {
+        grade: "Class X",
+        topic: "Transport & transpiration",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Through which structures does most water vapour leave a leaf?",
+        options: ["Stomata", "Root caps", "Pollen grains", "Xylem vessels"],
+        answer: 0,
+        explanation: "Most water vapour leaves the leaf through its stomata."
+      },
+      {
+        grade: "Class X",
+        topic: "Transport & transpiration",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "How does transpiration help water move upwards through a plant?",
+        options: [
+          "Evaporation from leaves creates a pull on water in the xylem.",
+          "It pushes food down through phloem.",
+          "It turns water into sugar in the roots.",
+          "It closes every xylem vessel."
+        ],
+        answer: 0,
+        explanation: "Water loss from the leaves creates a transpiration pull that helps draw water upwards through the xylem."
+      },
+      {
+        grade: "Class X",
+        topic: "Transport & transpiration",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "How do root hairs help a plant take up water from the soil?",
+        options: [
+          "They increase the surface area available for absorption.",
+          "They make food using sunlight.",
+          "They produce pollen grains.",
+          "They carry food from leaves."
+        ],
+        answer: 0,
+        explanation: "Root hairs provide a large surface area for absorbing water and minerals from the soil."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Plant respiration",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Life Processes",
+        question: "How does gas exchange mainly take place in the leaves of a plant?",
+        options: ["Through stomata", "Through flowers only", "Through the seed coat", "Through the xylem only"],
+        answer: 0,
+        explanation: "In leaves, gases move in and out mainly through the stomata."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant respiration",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Where do the roots of a plant get oxygen for respiration?",
+        options: [
+          "From air spaces between soil particles",
+          "From sunlight",
+          "From the phloem",
+          "From chlorophyll"
+        ],
+        answer: 0,
+        explanation: "Roots obtain oxygen from air present in the spaces between soil particles."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant respiration",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "What are the main products of aerobic respiration of glucose?",
+        options: [
+          "Carbon dioxide, water and energy",
+          "Starch and oxygen",
+          "Protein and minerals",
+          "Alcohol and sunlight"
+        ],
+        answer: 0,
+        explanation: "In aerobic respiration, glucose is broken down using oxygen, releasing carbon dioxide, water and energy."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant respiration",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Which statement about photosynthesis and respiration in plants is correct?",
+        options: [
+          "Plants photosynthesise only in light, but living plant cells respire day and night.",
+          "Plants respire only in sunlight.",
+          "Plants photosynthesise throughout the night.",
+          "Plants do not respire."
+        ],
+        answer: 0,
+        explanation: "Photosynthesis needs light, whereas respiration takes place in living plant cells continuously."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant respiration",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Life Processes",
+        question: "Why do plants not need lungs for gas exchange?",
+        options: [
+          "Many plant parts exchange gases directly with their surroundings by diffusion.",
+          "Plants do not use oxygen.",
+          "All gases move only through flowers.",
+          "Plants get all gases from the soil."
+        ],
+        answer: 0,
+        explanation: "Plants do not have specialised respiratory organs; their parts exchange gases with nearby air by diffusion."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "The growth of a shoot towards light is called what?",
+        options: ["Phototropism", "Hydrotropism", "Chemotropism", "Geotropism"],
+        answer: 0,
+        explanation: "Phototropism is a plant's growth response to light. Shoots commonly grow towards light."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "A root growing downwards in response to gravity shows which response?",
+        options: ["Positive geotropism", "Phototropism", "Hydrotropism", "Chemotropism"],
+        answer: 0,
+        explanation: "A root grows towards gravity, showing positive geotropism."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "The growth of roots towards water is called what?",
+        options: ["Phototropism", "Hydrotropism", "Chemotropism", "Geotropism"],
+        answer: 1,
+        explanation: "Hydrotropism is a plant growth response to water."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "A pollen tube grows towards an ovule in response to chemical signals. What is this response called?",
+        options: ["Geotropism", "Phototropism", "Chemotropism", "Hydrotropism"],
+        answer: 2,
+        explanation: "Chemotropism is growth in response to a chemical stimulus."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "What effect does auxin have on cells in a growing shoot?",
+        options: [
+          "It promotes cell elongation.",
+          "It stops all cell growth.",
+          "It transports water through xylem.",
+          "It turns leaves into roots."
+        ],
+        answer: 0,
+        explanation: "Auxin promotes cell elongation in shoots and is involved in growth responses."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "When light falls on one side of a shoot, what helps the shoot bend towards the light?",
+        options: [
+          "More auxin on the shaded side causes greater cell elongation there.",
+          "All auxin disappears from the shoot.",
+          "The lit side grows much faster than the shaded side.",
+          "The roots pull the shoot towards the light."
+        ],
+        answer: 0,
+        explanation: "Auxin collects more on the shaded side of the shoot, where it promotes greater cell elongation. This bends the shoot towards the light."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "Which plant hormone is associated with promoting stem growth?",
+        options: ["Gibberellin", "Abscisic acid", "Insulin", "Adrenaline"],
+        answer: 0,
+        explanation: "Gibberellins promote growth, including the growth of stems."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "Which plant hormone promotes cell division?",
+        options: ["Cytokinin", "Abscisic acid", "Thyroxine", "Insulin"],
+        answer: 0,
+        explanation: "Cytokinins promote cell division in plants."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "Which plant hormone is generally associated with inhibiting growth?",
+        options: ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"],
+        answer: 3,
+        explanation: "Abscisic acid is generally described as a growth-inhibiting plant hormone."
+      },
+      {
+        grade: "Class X",
+        topic: "Plant movement & hormones",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · Control and Coordination",
+        question: "The leaves of a touch-me-not plant fold when touched. What mainly causes this movement?",
+        options: [
+          "A rapid change in water content in the cells",
+          "The plant growing a new leaf instantly",
+          "Pollen moving into the roots",
+          "Food moving through the xylem"
+        ],
+        answer: 0,
+        explanation: "This movement is not caused by growth. Changes in the water content of cells change their shape and cause the leaves to fold."
+      },
+
+      {
+        grade: "Class VIII",
+        topic: "Crop & soil management",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Crop Production and Management",
+        question: "What is manure commonly made from?",
+        options: [
+          "Decomposed plant and animal waste",
+          "Only clean water",
+          "Crushed stones only",
+          "Plastic waste"
+        ],
+        answer: 0,
+        explanation: "Manure is prepared from decomposed plant and animal waste and adds organic matter to the soil."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Crop & soil management",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Crop Production and Management",
+        question: "How can manure help improve soil?",
+        options: [
+          "It adds organic matter and can improve soil texture and water-holding capacity.",
+          "It removes all nutrients from soil.",
+          "It prevents roots from growing.",
+          "It replaces the need for water."
+        ],
+        answer: 0,
+        explanation: "Manure adds organic matter to soil and can improve its texture and ability to hold water."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Crop & soil management",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Crop Production and Management",
+        question: "What is a fertilizer?",
+        options: [
+          "A chemical substance added to soil to supply plant nutrients",
+          "A tool used to harvest crops",
+          "A type of weed",
+          "A structure that transports food in plants"
+        ],
+        answer: 0,
+        explanation: "Fertilisers are chemical substances used to supply nutrients needed by crops."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Crop & soil management",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Crop Production and Management",
+        question: "Why can excessive use of chemical fertilizers be harmful?",
+        options: [
+          "It can harm soil health and contribute to water pollution.",
+          "It turns all crops into weeds.",
+          "It stops plants from needing sunlight.",
+          "It creates extra oxygen in the soil."
+        ],
+        answer: 0,
+        explanation: "Excessive fertilizer use can damage soil quality and nutrients may be carried into nearby water bodies."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Crop & soil management",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "What role do Rhizobium bacteria play in the root nodules of leguminous plants?",
+        options: [
+          "They help fix atmospheric nitrogen.",
+          "They digest starch in leaves.",
+          "They produce chlorophyll.",
+          "They transport water through xylem."
+        ],
+        answer: 0,
+        explanation: "Rhizobium bacteria live in association with leguminous plants and help convert atmospheric nitrogen into forms plants can use."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Crop & soil management",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Crop Production and Management",
+        question: "How does drip irrigation help save water?",
+        options: [
+          "It supplies water drop by drop near the roots.",
+          "It floods the whole field continuously.",
+          "It sends water only onto leaves.",
+          "It removes water from the soil."
+        ],
+        answer: 0,
+        explanation: "Drip irrigation delivers water slowly near the roots, helping reduce water wastage."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Flowering plant reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What is pollination?",
+        options: [
+          "Transfer of pollen from anther to stigma",
+          "Fusion of the male and female gametes",
+          "Growth of a root towards water",
+          "Movement of food through phloem"
+        ],
+        answer: 0,
+        explanation: "Pollination is the transfer of pollen grains from the anther to the stigma of a flower."
+      },
+      {
+        grade: "Class X",
+        topic: "Flowering plant reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Where are pollen grains produced in a flower?",
+        options: ["Anther", "Stigma", "Ovary", "Sepal"],
+        answer: 0,
+        explanation: "Pollen grains are produced in the anther, which is part of the stamen."
+      },
+      {
+        grade: "Class X",
+        topic: "Flowering plant reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What does the pollen tube do after a pollen grain lands on the stigma?",
+        options: [
+          "It grows towards the ovule and carries the male gamete.",
+          "It carries water from the root to the leaf.",
+          "It becomes the fruit immediately.",
+          "It transports food through the stem."
+        ],
+        answer: 0,
+        explanation: "The pollen tube grows through the style towards the ovule and carries the male gamete."
+      },
+      {
+        grade: "Class X",
+        topic: "Flowering plant reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What is fertilisation in a flowering plant?",
+        options: [
+          "Fusion of male and female gametes to form a zygote",
+          "Transfer of pollen from anther to stigma",
+          "Absorption of water by root hairs",
+          "Loss of water vapour from leaves"
+        ],
+        answer: 0,
+        explanation: "Fertilisation is the fusion of male and female gametes. This forms a zygote."
+      },
+      {
+        grade: "Class X",
+        topic: "Flowering plant reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "After fertilisation in a flowering plant, what do the ovule and ovary usually develop into?",
+        options: [
+          "The ovule develops into a seed and the ovary into a fruit.",
+          "The ovule develops into a leaf and the ovary into a root.",
+          "Both develop into pollen grains.",
+          "The ovary becomes a root and the ovule becomes a stem."
+        ],
+        answer: 0,
+        explanation: "After fertilisation, the ovule develops into a seed and the ovary develops into a fruit."
+      }
+    ];
+
+    const classFilter = document.getElementById("classFilter");
+    const topicFilter = document.getElementById("topicFilter");
+    const difficultyFilter = document.getElementById("difficultyFilter");
+
+    const questionCount = document.getElementById("questionCount");
+    const serialNumber = document.getElementById("serialNumber");
+    const gradeTag = document.getElementById("gradeTag");
+    const topicTag = document.getElementById("topicTag");
+    const difficultyTag = document.getElementById("difficultyTag");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const sourceLine = document.getElementById("sourceLine");
+    const questionView = document.getElementById("questionView");
+    const emptyState = document.getElementById("emptyState");
+    const questionMap = document.getElementById("questionMap");
+
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
+    const shuffleButton = document.getElementById("shuffleButton");
+    const resetButton = document.getElementById("resetButton");
+    const finishButton = document.getElementById("finishButton");
+
+    let answers = Array(questions.length).fill(null);
+    let order = questions.map((_, index) => index);
+    let visibleIds = [];
+    let currentPosition = 0;
+
+    function applyFilters() {
+      const previousId = visibleIds[currentPosition];
+      const selectedClass = classFilter.value;
+      const selectedTopic = topicFilter.value;
+      const selectedDifficulty = difficultyFilter.value;
+
+      visibleIds = order.filter((id) => {
+        const question = questions[id];
+
+        const classMatches =
+          selectedClass === "all" || question.grade === selectedClass;
+        const topicMatches =
+          selectedTopic === "all" || question.topic === selectedTopic;
+        const difficultyMatches =
+          selectedDifficulty === "all" ||
+          question.difficulty === selectedDifficulty;
+
+        return classMatches && topicMatches && difficultyMatches;
+      });
+
+      if (previousId !== undefined && visibleIds.includes(previousId)) {
+        currentPosition = visibleIds.indexOf(previousId);
+      } else {
+        currentPosition = 0;
+      }
+
+      renderAll();
+    }
+
+    function renderAll() {
+      updateStats();
+      renderQuestion();
+      renderMap();
+
+      document.getElementById("showingCount").textContent =
+        `Showing ${visibleIds.length} of ${questions.length} questions`;
+    }
+
+    function renderQuestion() {
+      if (visibleIds.length === 0) {
+        questionView.hidden = true;
+        emptyState.hidden = false;
+        questionCount.textContent = "No matching questions";
+        serialNumber.textContent = "—";
+        previousButton.disabled = true;
+        nextButton.disabled = true;
+        return;
+      }
+
+      questionView.hidden = false;
+      emptyState.hidden = true;
+
+      const id = visibleIds[currentPosition];
+      const question = questions[id];
+      const savedAnswer = answers[id];
+
+      questionCount.textContent =
+        `Question ${currentPosition + 1} of ${visibleIds.length}`;
+      serialNumber.textContent = `Q${id + 1}`;
+      gradeTag.textContent = question.grade;
+      topicTag.textContent = question.topic;
+      difficultyTag.textContent = question.difficulty;
+      difficultyTag.className =
+        `tag difficulty ${question.difficulty.toLowerCase()}`;
+      questionText.textContent = question.question;
+      sourceLine.textContent = `Reference: ${question.source}`;
+
+      optionsBox.innerHTML = "";
+
+      question.options.forEach((optionText, optionIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.disabled = Boolean(savedAnswer);
+        button.setAttribute(
+          "aria-pressed",
+          savedAnswer && savedAnswer.selected === optionIndex ? "true" : "false"
+        );
+
+        if (savedAnswer && optionIndex === question.answer) {
+          button.classList.add("correct");
+        } else if (savedAnswer && optionIndex === savedAnswer.selected) {
+          button.classList.add("incorrect");
+        }
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = String.fromCharCode(65 + optionIndex);
+
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent = optionText;
+
+        const mark = document.createElement("span");
+        mark.className = "option-mark";
+
+        if (savedAnswer && optionIndex === question.answer) {
+          mark.textContent = "✓";
+        } else if (savedAnswer && optionIndex === savedAnswer.selected) {
+          mark.textContent = "×";
+        }
+
+        button.append(letter, text, mark);
+        button.addEventListener("click", () => chooseAnswer(id, optionIndex));
+        optionsBox.appendChild(button);
+      });
+
+      if (savedAnswer) {
+        feedback.hidden = false;
+        feedback.className =
+          `feedback ${savedAnswer.correct ? "good" : "bad"}`;
+
+        const heading = document.createElement("strong");
+        heading.textContent = savedAnswer.correct ? "Correct!" : "Not quite.";
+
+        const explanation = document.createElement("p");
+        explanation.textContent = savedAnswer.correct
+          ? question.explanation
+          : `Correct answer: ${question.options[question.answer]}. ${question.explanation}`;
+
+        feedback.replaceChildren(heading, explanation);
+      } else {
+        feedback.hidden = true;
+        feedback.className = "feedback";
+        feedback.replaceChildren();
+      }
+
+      previousButton.disabled = currentPosition === 0;
+      nextButton.disabled = currentPosition === visibleIds.length - 1;
+    }
+
+    function renderMap() {
+      questionMap.innerHTML = "";
+
+      visibleIds.forEach((id, position) => {
+        const button = document.createElement("button");
+        const savedAnswer = answers[id];
+
+        button.type = "button";
+        button.className = "map-button";
+        button.textContent = String(id + 1);
+        button.title = `Question ${id + 1}: ${questions[id].topic}`;
+
+        if (position === currentPosition) {
+          button.classList.add("current");
+        }
+
+        if (savedAnswer) {
+          button.classList.add(savedAnswer.correct ? "correct" : "wrong");
+        }
+
+        button.addEventListener("click", () => {
+          currentPosition = position;
+          renderAll();
+        });
+
+        questionMap.appendChild(button);
+      });
+    }
+
+    function updateStats() {
+      const answeredCount = answers.filter(Boolean).length;
+      const correctCount = answers.filter(
+        (answer) => answer && answer.correct
+      ).length;
+      const remainingCount = questions.length - answeredCount;
+      const accuracy = answeredCount
+        ? Math.round((correctCount / answeredCount) * 100)
+        : 0;
+
+      document.getElementById("answeredLabel").textContent =
+        `${answeredCount} / ${questions.length} answered`;
+      document.getElementById("accuracyLabel").textContent =
+        `${accuracy}% correct`;
+      document.getElementById("answeredStat").textContent = answeredCount;
+      document.getElementById("correctStat").textContent = correctCount;
+      document.getElementById("remainingStat").textContent = remainingCount;
+      document.getElementById("progressFill").style.width =
+        `${(answeredCount / questions.length) * 100}%`;
+    }
+
+    function chooseAnswer(questionId, optionIndex) {
+      if (answers[questionId]) return;
+
+      answers[questionId] = {
+        selected: optionIndex,
+        correct: optionIndex === questions[questionId].answer
+      };
+
+      renderAll();
+
+      if (answers.every(Boolean)) {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      const answeredCount = answers.filter(Boolean).length;
+      const correctCount = answers.filter(
+        (answer) => answer && answer.correct
+      ).length;
+      const remainingCount = questions.length - answeredCount;
+      const summaryBox = document.getElementById("summaryBox");
+
+      document.getElementById("summaryTitle").textContent =
+        remainingCount === 0 ? "Practice complete!" : "Practice summary";
+
+      document.getElementById("summaryText").textContent =
+        `Correct: ${correctCount} out of ${answeredCount} answered. ` +
+        (remainingCount === 0
+          ? "You have answered every question."
+          : `${remainingCount} question${remainingCount === 1 ? "" : "s"} still to try.`);
+
+      summaryBox.hidden = false;
+    }
+
+    previousButton.addEventListener("click", () => {
+      if (currentPosition > 0) {
+        currentPosition -= 1;
+        renderAll();
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (currentPosition < visibleIds.length - 1) {
+        currentPosition += 1;
+        renderAll();
+      }
+    });
+
+    classFilter.addEventListener("change", applyFilters);
+    topicFilter.addEventListener("change", applyFilters);
+    difficultyFilter.addEventListener("change", applyFilters);
+
+    shuffleButton.addEventListener("click", () => {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+
+      visibleIds = [];
+      currentPosition = 0;
+      applyFilters();
+    });
+
+    resetButton.addEventListener("click", () => {
+      answers = Array(questions.length).fill(null);
+      order = questions.map((_, index) => index);
+      currentPosition = 0;
+
+      classFilter.value = "all";
+      topicFilter.value = "all";
+      difficultyFilter.value = "all";
+      document.getElementById("summaryBox").hidden = true;
+
+      visibleIds = [];
+      applyFilters();
+    });
+
+    finishButton.addEventListener("click", showSummary);
+
+    applyFilters();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf5ff">
+  <title>Biology in Everyday Life — NCERT Quiz</title>
+  <style>
+    :root {
+      --ink: #19324a;
+      --muted: #61758a;
+      --line: #dce7f0;
+      --blue: #2878bd;
+      --blue-dark: #155d9e;
+      --green: #16845b;
+      --green-light: #e9f8f0;
+      --red: #bd4a4a;
+      --red-light: #fff0ef;
+      --page: #f4f8fc;
+      --shadow: 0 12px 34px rgba(36, 72, 106, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, #e8f5ff 0, transparent 28rem),
+        radial-gradient(circle at 100% 12%, #eef2ff 0, transparent 26rem),
+        var(--page);
+      line-height: 1.55;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(40, 120, 189, 0.35);
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 24px auto 18px;
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      background: linear-gradient(120deg, #e5f5ff 0%, #eef3ff 54%, #eaf8f1 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -70px;
+      bottom: -150px;
+      width: 350px;
+      height: 350px;
+      border: 1px solid rgba(40, 120, 189, 0.1);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 30px rgba(40, 120, 189, 0.035),
+        0 0 0 70px rgba(40, 120, 189, 0.025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid rgba(40, 120, 189, 0.16);
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 17px 0 10px;
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      color: #506a81;
+      font-size: clamp(1rem, 2vw, 1.12rem);
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    .hero-facts span {
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      color: #36546e;
+      background: rgba(255, 255, 255, 0.62);
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+
+    main {
+      padding-bottom: 34px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .note {
+      margin-bottom: 16px;
+      padding: 15px 18px;
+      border: 1px solid #d8e9f6;
+      border-radius: 16px;
+      color: #49647b;
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 0.91rem;
+    }
+
+    .note strong {
+      color: var(--ink);
+    }
+
+    .filter-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 18px;
+    }
+
+    .filter-field label {
+      display: block;
+      margin: 0 0 6px;
+      color: #536b80;
+      font-size: 0.82rem;
+      font-weight: 750;
+    }
+
+    .filter-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 36px 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 2px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .progress-panel {
+      margin-bottom: 16px;
+      padding: 17px 19px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: #526b80;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e9f0f6;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #2b86c9, #30a77b);
+      transition: width 220ms ease;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 285px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .quiz-panel {
+      padding: clamp(18px, 3.5vw, 30px);
+    }
+
+    .question-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #315c7c;
+      background: #edf6fc;
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    .badge.difficulty {
+      color: #726028;
+      background: #fff7df;
+    }
+
+    .question-count {
+      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 750;
+      text-align: right;
+    }
+
+    .question-title {
+      margin: 0 0 20px;
+      font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .options {
+      display: grid;
+      gap: 11px;
+    }
+
+    .option {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #dce6ee;
+      border-radius: 13px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+    }
+
+    .option:not(:disabled):hover {
+      transform: translateY(-1px);
+      border-color: #9cc8e8;
+      background: #f8fcff;
+    }
+
+    .option:disabled {
+      color: var(--ink);
+      cursor: default;
+      opacity: 1;
+    }
+
+    .option-letter {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid #dce6ee;
+      border-radius: 9px;
+      color: #587187;
+      background: #f7fafc;
+      font-size: 0.87rem;
+      font-weight: 800;
+    }
+
+    .option.is-correct {
+      border-color: #8bd2ad;
+      background: var(--green-light);
+    }
+
+    .option.is-correct .option-letter {
+      border-color: #8bd2ad;
+      color: var(--green);
+      background: #fff;
+    }
+
+    .option.is-incorrect {
+      border-color: #edaaaa;
+      background: var(--red-light);
+    }
+
+    .option.is-incorrect .option-letter {
+      border-color: #edaaaa;
+      color: var(--red);
+      background: #fff;
+    }
+
+    .feedback {
+      margin-top: 17px;
+      padding: 14px 15px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      font-size: 0.94rem;
+    }
+
+    .feedback.is-correct {
+      border-color: #bce6cd;
+      background: var(--green-light);
+    }
+
+    .feedback.is-incorrect {
+      border-color: #f0c5c2;
+      background: var(--red-light);
+    }
+
+    .feedback-title {
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+
+    .feedback.is-correct .feedback-title {
+      color: #126a48;
+    }
+
+    .feedback.is-incorrect .feedback-title {
+      color: #a13939;
+    }
+
+    .feedback-explanation {
+      color: #41596e;
+    }
+
+    .feedback-source {
+      display: block;
+      margin-top: 8px;
+      color: #667b8d;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 23px;
+      padding-top: 17px;
+      border-top: 1px solid #edf1f5;
+    }
+
+    .nav-buttons,
+    .tool-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .btn {
+      min-height: 40px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .btn:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .btn-primary:not(:disabled):hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      color: #36536b;
+      background: #fff;
+    }
+
+    .btn-secondary:not(:disabled):hover {
+      border-color: #aecce1;
+      background: #f6fbff;
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    .sidebar {
+      display: grid;
+      gap: 16px;
+    }
+
+    .side-card {
+      padding: 18px;
+    }
+
+    .side-card h2 {
+      margin: 0 0 5px;
+      font-size: 1.03rem;
+      letter-spacing: -0.01em;
+    }
+
+    .side-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .question-map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .map-button {
+      min-width: 0;
+      min-height: 37px;
+      border: 1px solid #dce6ee;
+      border-radius: 9px;
+      color: #536b80;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .map-button:hover {
+      border-color: #91bfdf;
+    }
+
+    .map-button.is-current {
+      outline: 2px solid #3888c4;
+      outline-offset: 1px;
+    }
+
+    .map-button.is-correct {
+      border-color: #a4dabb;
+      color: #126a48;
+      background: #e9f8f0;
+    }
+
+    .map-button.is-wrong {
+      border-color: #e8b4b0;
+      color: #a13939;
+      background: #fff0ef;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 13px;
+      color: #697d8e;
+      font-size: 0.77rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border: 1px solid #dce6ee;
+      border-radius: 3px;
+      background: #fff;
+    }
+
+    .legend-dot.correct {
+      border-color: #a4dabb;
+      background: #e9f8f0;
+    }
+
+    .legend-dot.wrong {
+      border-color: #e8b4b0;
+      background: #fff0ef;
+    }
+
+    .tip-list {
+      margin: 8px 0 0;
+      padding-left: 19px;
+      color: #526b80;
+      font-size: 0.86rem;
+    }
+
+    .tip-list li + li {
+      margin-top: 7px;
+    }
+
+    .completion {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border: 1px solid #a8ddbf;
+      border-radius: 15px;
+      color: #17583f;
+      background: #edf9f2;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 0 0 28px;
+      color: #748697;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .hero {
+        margin-top: 10px;
+        padding: 25px 20px;
+        border-radius: 22px;
+      }
+
+      .filter-panel {
+        grid-template-columns: 1fr;
+        gap: 11px;
+        padding: 15px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+      }
+
+      .stat-card {
+        padding: 12px 14px;
+      }
+
+      .sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .question-head {
+        flex-direction: column;
+      }
+
+      .question-count {
+        text-align: left;
+      }
+
+      .question-footer {
+        align-items: stretch;
+      }
+
+      .nav-buttons,
+      .tool-buttons {
+        width: 100%;
+      }
+
+      .nav-buttons .btn,
+      .tool-buttons .btn {
+        flex: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">🌿 NCERT-aligned biology practice</span>
+        <h1>Biology in Everyday Life</h1>
+        <p>
+          Explore how biology connects to food, farming, health, hygiene,
+          the human body and the environment.
+        </p>
+        <div class="hero-facts">
+          <span>Classes 8–10</span>
+          <span><strong id="allQuestionBadge">50</strong> original MCQs</span>
+          <span>Instant feedback and explanations</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="note">
+        <strong>NCERT coverage:</strong> Related topics are drawn from Class VIII
+        <em>Microorganisms: Friend and Foe</em> and <em>Crop Production and Management</em>;
+        Class IX <em>Improvement in Food Resources</em> and <em>Why Do We Fall Ill?</em>;
+        and Class X <em>Life Processes</em> and <em>Our Environment</em>.
+        These are original practice questions, not official NCERT questions.
+      </div>
+
+      <section class="panel filter-panel" aria-label="Quiz filters">
+        <div class="filter-field">
+          <label for="classFilter">Class</label>
+          <select id="classFilter">
+            <option value="all">All classes</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="topicFilter">Chapter / topic</label>
+          <select id="topicFilter">
+            <option value="all">All topics</option>
+            <option value="Microorganisms: Friend and Foe">Microorganisms: Friend and Foe</option>
+            <option value="Crop Production and Management">Crop Production and Management</option>
+            <option value="Improvement in Food Resources">Improvement in Food Resources</option>
+            <option value="Why Do We Fall Ill?">Why Do We Fall Ill?</option>
+            <option value="Life Processes">Life Processes</option>
+            <option value="Our Environment">Our Environment</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="difficultyFilter">Difficulty</label>
+          <select id="difficultyFilter">
+            <option value="all">All levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Moderate">Moderate</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Quiz statistics">
+        <div class="stat-card">
+          <span class="stat-label">Questions in this view</span>
+          <span class="stat-value" id="statQuestions">50</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Answered</span>
+          <span class="stat-value" id="statAnswered">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Correct</span>
+          <span class="stat-value" id="statCorrect">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Accuracy</span>
+          <span class="stat-value" id="statAccuracy">0%</span>
+        </div>
+      </section>
+
+      <section class="panel progress-panel" aria-label="Quiz progress">
+        <div class="progress-head">
+          <span>Answered-question progress</span>
+          <span id="progressText">0 / 50 answered</span>
+        </div>
+        <div
+          class="progress-track"
+          id="progressTrack"
+          role="progressbar"
+          aria-label="Answered-question progress"
+          aria-valuemin="0"
+          aria-valuemax="50"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section class="panel quiz-panel" aria-label="Quiz question">
+          <div class="question-head">
+            <div class="badges" id="questionBadges"></div>
+            <div class="question-count" id="questionCount">Question 1 of 50</div>
+          </div>
+
+          <h2 class="question-title" id="questionTitle"></h2>
+          <div class="options" id="options" role="group" aria-labelledby="questionTitle"></div>
+          <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+
+          <div class="question-footer">
+            <div class="nav-buttons">
+              <button class="btn btn-secondary" id="prevBtn" type="button">← Previous</button>
+              <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+            </div>
+            <div class="tool-buttons">
+              <button class="btn btn-secondary" id="shuffleBtn" type="button">Shuffle view</button>
+              <button class="btn btn-secondary" id="resetBtn" type="button">Reset answers</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel side-card">
+            <h2>Question map</h2>
+            <p>Select a number to jump to that question.</p>
+            <div class="question-map" id="questionMap" aria-label="Question navigation"></div>
+            <div class="map-legend" aria-label="Question map legend">
+              <span class="legend-item"><span class="legend-dot"></span>Unanswered</span>
+              <span class="legend-item"><span class="legend-dot correct"></span>Correct</span>
+              <span class="legend-item"><span class="legend-dot wrong"></span>Review</span>
+            </div>
+          </section>
+
+          <section class="panel side-card">
+            <h2>Quick guide</h2>
+            <p>Use the controls to practise your way.</p>
+            <ul class="tip-list">
+              <li>Choose an option to see feedback and an explanation.</li>
+              <li>Filter by class, chapter or difficulty.</li>
+              <li>Shuffle changes the order in the current view.</li>
+              <li>Answers remain in the page until you reset them.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <div class="completion" id="completionBanner" role="status" hidden></div>
+    </main>
+
+    <footer>
+      Standalone practice quiz • NCERT-aligned topics • No external libraries required
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="shell note">
+      JavaScript must be enabled in your browser to use this interactive quiz.
+    </div>
+  </noscript>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "Which microorganism is mainly responsible for converting milk into curd?",
+        options: ["Lactobacillus", "Rhizobium", "Plasmodium", "Amoeba"],
+        answer: 0,
+        explanation: "Lactobacillus bacteria grow in milk and produce lactic acid, which helps convert milk into curd."
+      },
+      {
+        id: 2,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "Yeast makes bread dough rise by releasing which gas?",
+        options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
+        answer: 2,
+        explanation: "During fermentation, yeast releases carbon dioxide. The gas forms bubbles in the dough, making it rise."
+      },
+      {
+        id: 3,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "Yeast belongs to which group of microorganisms?",
+        options: ["Bacteria", "Fungi", "Algae", "Protozoa"],
+        answer: 1,
+        explanation: "Yeast is a single-celled fungus used in baking and in the fermentation of sugars."
+      },
+      {
+        id: 4,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Moderate",
+        text: "Appropriately prescribed antibiotics are used to treat many infections caused by:",
+        options: [
+          "Bacteria",
+          "Viruses such as those causing the common cold",
+          "Vitamin deficiency",
+          "Broken bones"
+        ],
+        answer: 0,
+        explanation: "Antibiotics can kill bacteria or stop their growth. They do not treat viral infections such as the common cold."
+      },
+      {
+        id: 5,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "Who is credited with discovering the antibiotic penicillin?",
+        options: ["Edward Jenner", "Louis Pasteur", "Alexander Fleming", "Robert Hooke"],
+        answer: 2,
+        explanation: "Alexander Fleming discovered penicillin, an antibiotic produced by a microorganism."
+      },
+      {
+        id: 6,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "How does vaccination help protect the body from some infectious diseases?",
+        options: [
+          "It helps the immune system develop protection against a pathogen",
+          "It replaces the body's red blood cells",
+          "It kills every microorganism in the body",
+          "It prevents the body from producing antibodies"
+        ],
+        answer: 0,
+        explanation: "A vaccine helps the immune system recognise a disease-causing organism and develop protection against it."
+      },
+      {
+        id: 7,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "Adding common salt to fish or pickles is an example of food preservation by:",
+        options: ["Heating", "Freezing", "Salting", "Fermentation"],
+        answer: 2,
+        explanation: "Salting helps preserve food by making conditions less suitable for the growth of many microorganisms."
+      },
+      {
+        id: 8,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Moderate",
+        text: "Why can a high concentration of sugar help preserve jam?",
+        options: [
+          "It increases the amount of oxygen in the jam",
+          "It reduces the moisture available to microorganisms",
+          "It turns bacteria into yeast",
+          "It makes the jam warmer"
+        ],
+        answer: 1,
+        explanation: "A high sugar concentration reduces the moisture available for microbial growth, helping to slow spoilage."
+      },
+      {
+        id: 9,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "What happens during pasteurization of milk?",
+        options: [
+          "Milk is briefly heated and then rapidly cooled",
+          "Milk is left uncovered in sunlight",
+          "Milk is mixed with salt and dried",
+          "Milk is boiled until all its water evaporates"
+        ],
+        answer: 0,
+        explanation: "Pasteurization involves heating milk for a short time and then rapidly cooling it to reduce harmful microorganisms."
+      },
+      {
+        id: 10,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "Why are grains usually dried before being stored?",
+        options: [
+          "To increase their water content",
+          "To help fungi grow on them",
+          "To make them germinate inside the storage container",
+          "To reduce moisture that can encourage spoilage"
+        ],
+        answer: 3,
+        explanation: "Drying lowers the moisture content of grains, making it harder for many microorganisms to grow during storage."
+      },
+      {
+        id: 11,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Moderate",
+        text: "How do Rhizobium bacteria benefit many leguminous plants?",
+        options: [
+          "They help fix atmospheric nitrogen in root nodules",
+          "They convert sunlight directly into food",
+          "They prevent roots from absorbing water",
+          "They produce carbon dioxide for animals"
+        ],
+        answer: 0,
+        explanation: "Rhizobium bacteria live in the root nodules of leguminous plants and help convert atmospheric nitrogen into usable compounds."
+      },
+      {
+        id: 12,
+        grade: "Class 8",
+        chapter: "Microorganisms: Friend and Foe",
+        difficulty: "Easy",
+        text: "How does refrigeration generally help keep food fresh for longer?",
+        options: [
+          "It increases the activity of microorganisms",
+          "It slows the growth and activity of many microorganisms",
+          "It converts all food into a preservative",
+          "It removes every microorganism from the food"
+        ],
+        answer: 1,
+        explanation: "Low temperatures slow the growth and activity of many microorganisms, which helps delay food spoilage."
+      },
+      {
+        id: 13,
+        grade: "Class 8",
+        chapter: "Crop Production and Management",
+        difficulty: "Easy",
+        text: "Why is soil loosened and turned before many crops are sown?",
+        options: [
+          "To help roots grow into the soil and improve aeration",
+          "To prevent roots from spreading",
+          "To remove all water from the soil",
+          "To stop nutrients from reaching plant roots"
+        ],
+        answer: 0,
+        explanation: "Loosening the soil helps roots penetrate it and allows air to enter. It also helps bring nutrient-rich soil to the surface."
+      },
+      {
+        id: 14,
+        grade: "Class 8",
+        chapter: "Crop Production and Management",
+        difficulty: "Easy",
+        text: "What is one benefit of using a seed drill?",
+        options: [
+          "It harvests ripe crops automatically",
+          "It places seeds at a suitable depth and spacing and covers them with soil",
+          "It removes weeds after the crop is fully grown",
+          "It converts fertiliser into water"
+        ],
+        answer: 1,
+        explanation: "A seed drill helps sow seeds at suitable depths and distances and covers them with soil, protecting them from being eaten by birds."
+      },
+      {
+        id: 15,
+        grade: "Class 8",
+        chapter: "Crop Production and Management",
+        difficulty: "Easy",
+        text: "Why are weeds removed from crop fields?",
+        options: [
+          "They produce more food for the crop plants",
+          "They increase the amount of sunlight reaching every crop",
+          "They compete with crops for water, nutrients, light and space",
+          "They turn crop plants into leguminous plants"
+        ],
+        answer: 2,
+        explanation: "Weeds compete with crop plants for resources such as water, nutrients, sunlight and space."
+      },
+      {
+        id: 16,
+        grade: "Class 8",
+        chapter: "Crop Production and Management",
+        difficulty: "Easy",
+        text: "Which irrigation method supplies water close to plant roots drop by drop?",
+        options: ["Canal irrigation", "Flood irrigation", "Drip irrigation", "Rain-fed irrigation"],
+        answer: 2,
+        explanation: "Drip irrigation delivers water slowly near the roots and can reduce water loss, making it useful where water is scarce."
+      },
+      {
+        id: 17,
+        grade: "Class 8",
+        chapter: "Crop Production and Management",
+        difficulty: "Easy",
+        text: "Wheat is generally classified as which type of crop in India?",
+        options: ["Kharif crop", "Zaid crop only", "Rabi crop", "Plantation crop"],
+        answer: 2,
+        explanation: "Wheat is a common rabi crop, generally sown in winter and harvested in spring."
+      },
+      {
+        id: 18,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Easy",
+        text: "Why do farmers use improved varieties of crop plants?",
+        options: [
+          "To guarantee that crops never need water",
+          "To seek useful traits such as higher yield, good quality or disease resistance",
+          "To prevent plants from producing seeds",
+          "To make every crop grow in every climate"
+        ],
+        answer: 1,
+        explanation: "Crop variety improvement aims to develop useful characteristics, such as higher yield, better quality and resistance to disease or environmental conditions."
+      },
+      {
+        id: 19,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Moderate",
+        text: "Why can rotating a cereal crop with a leguminous crop help maintain soil fertility?",
+        options: [
+          "Legumes can add nitrogen compounds to the soil through nitrogen-fixing bacteria",
+          "Legumes use no nutrients at all",
+          "Cereals convert all soil minerals into water",
+          "Crop rotation stops all microorganisms from living in soil"
+        ],
+        answer: 0,
+        explanation: "Nitrogen-fixing bacteria associated with legumes can increase the availability of nitrogen compounds in the soil."
+      },
+      {
+        id: 20,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Moderate",
+        text: "What is intercropping?",
+        options: [
+          "Growing one crop repeatedly without a break",
+          "Growing two or more crops together in a definite row pattern",
+          "Growing crops only in pots",
+          "Harvesting a crop before its seeds form"
+        ],
+        answer: 1,
+        explanation: "In intercropping, two or more crops are grown together in a definite pattern of rows. This can help use resources efficiently and manage pests and diseases."
+      },
+      {
+        id: 21,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Moderate",
+        text: "What is a useful advantage of mixed cropping?",
+        options: [
+          "It guarantees that every plant receives identical nutrients",
+          "It makes weeds impossible to grow",
+          "It can reduce the risk of total crop failure",
+          "It removes the need to prepare soil"
+        ],
+        answer: 2,
+        explanation: "Growing more than one crop together can reduce the risk that a single crop failure will result in the loss of the entire harvest."
+      },
+      {
+        id: 22,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Easy",
+        text: "What does adding compost or manure generally do to soil?",
+        options: [
+          "Adds organic matter and humus",
+          "Removes all soil organisms",
+          "Makes soil permanently unable to hold water",
+          "Changes soil into a chemical fertiliser"
+        ],
+        answer: 0,
+        explanation: "Manure adds organic matter and humus to the soil, helping improve soil structure and its ability to hold water."
+      },
+      {
+        id: 23,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Easy",
+        text: "Chemical fertilisers are commonly used to supply plants with:",
+        options: [
+          "Only oxygen and carbon dioxide",
+          "Plant nutrients such as nitrogen, phosphorus and potassium",
+          "Ready-made proteins from animals",
+          "Sunlight and warmth"
+        ],
+        answer: 1,
+        explanation: "Fertilisers supply plant nutrients, commonly including nitrogen, phosphorus and potassium, in concentrated forms."
+      },
+      {
+        id: 24,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Moderate",
+        text: "Why should fertilisers be used carefully?",
+        options: [
+          "Excess use can harm soil health and contribute to water pollution",
+          "Fertilisers stop plants from absorbing every nutrient",
+          "Fertilisers always turn into harmless oxygen",
+          "Excess fertiliser makes soil completely free of water"
+        ],
+        answer: 0,
+        explanation: "Excessive fertiliser use can damage soil quality and fertilisers washed into water bodies can contribute to pollution."
+      },
+      {
+        id: 25,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Easy",
+        text: "What does animal husbandry involve?",
+        options: [
+          "The scientific management of livestock, including breeding, feeding and care",
+          "The study of rocks in a farm",
+          "Growing crops without soil",
+          "The storage of harvested grain only"
+        ],
+        answer: 0,
+        explanation: "Animal husbandry involves the proper breeding, feeding, care and management of farm animals."
+      },
+      {
+        id: 26,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Moderate",
+        text: "Why may farmers cross-breed cattle from different varieties?",
+        options: [
+          "To combine useful traits such as milk yield and adaptability",
+          "To make cattle independent of food and water",
+          "To prevent cattle from growing",
+          "To ensure that all offspring have no inherited traits"
+        ],
+        answer: 0,
+        explanation: "Cross-breeding can combine desirable characteristics from different cattle varieties, such as higher milk yield and adaptation to local conditions."
+      },
+      {
+        id: 27,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Easy",
+        text: "Broiler chickens are mainly reared for:",
+        options: ["Egg production", "Meat production", "Wool production", "Honey production"],
+        answer: 1,
+        explanation: "Broilers are poultry birds raised mainly for meat, while layers are raised for egg production."
+      },
+      {
+        id: 28,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Moderate",
+        text: "Why can composite fish culture increase fish production in a pond?",
+        options: [
+          "The selected fish feed in different zones, so there is less competition",
+          "All the fish are forced to eat exactly the same food",
+          "It removes the need for water",
+          "It prevents fish from growing"
+        ],
+        answer: 0,
+        explanation: "In composite fish culture, fish with different feeding habits use different zones or food sources in the pond, reducing competition."
+      },
+      {
+        id: 29,
+        grade: "Class 9",
+        chapter: "Improvement in Food Resources",
+        difficulty: "Easy",
+        text: "What are common products of apiculture, or bee-keeping?",
+        options: ["Milk and wool", "Honey and beeswax", "Silk and cotton", "Fish oil and eggs"],
+        answer: 1,
+        explanation: "Bee-keeping produces honey and beeswax. Bees also help pollinate many flowering plants."
+      },
+      {
+        id: 30,
+        grade: "Class 9",
+        chapter: "Why Do We Fall Ill?",
+        difficulty: "Easy",
+        text: "What is a pathogen?",
+        options: [
+          "A microorganism that can cause disease",
+          "A nutrient needed for healthy bones",
+          "A type of plant tissue",
+          "A chemical used to preserve food"
+        ],
+        answer: 0,
+        explanation: "A pathogen is a disease-causing microorganism, such as certain bacteria, viruses, fungi or protozoa."
+      },
+      {
+        id: 31,
+        grade: "Class 9",
+        chapter: "Why Do We Fall Ill?",
+        difficulty: "Easy",
+        text: "Which of these is generally a non-communicable disease?",
+        options: ["Measles", "Cholera", "Common cold", "Diabetes"],
+        answer: 3,
+        explanation: "Diabetes is generally classified as non-communicable; it is not spread from one person to another like measles or the common cold."
+      },
+      {
+        id: 32,
+        grade: "Class 9",
+        chapter: "Why Do We Fall Ill?",
+        difficulty: "Easy",
+        text: "Which disease can commonly spread through droplets released into the air by an infected person?",
+        options: ["Common cold", "Scurvy", "Rickets", "Goitre"],
+        answer: 0,
+        explanation: "The common cold can spread through droplets released when an infected person coughs or sneezes."
+      },
+      {
+        id: 33,
+        grade: "Class 9",
+        chapter: "Why Do We Fall Ill?",
+        difficulty: "Easy",
+        text: "Which mosquito is a vector for the parasite that causes malaria?",
+        options: ["Female Anopheles mosquito", "Housefly", "Honeybee", "Silkworm moth"],
+        answer: 0,
+        explanation: "The female Anopheles mosquito acts as a vector for the parasite that causes malaria."
+      },
+      {
+        id: 34,
+        grade: "Class 9",
+        chapter: "Why Do We Fall Ill?",
+        difficulty: "Easy",
+        text: "Cholera may spread when people consume:",
+        options: [
+          "Food or water contaminated with disease-causing microbes",
+          "Freshly washed fruit",
+          "Clean drinking water",
+          "Food kept safely in a refrigerator"
+        ],
+        answer: 0,
+        explanation: "Cholera can spread through food or water contaminated with the bacteria that cause the disease."
+      },
+      {
+        id: 35,
+        grade: "Class 9",
+        chapter: "Why Do We Fall Ill?",
+        difficulty: "Easy",
+        text: "Which everyday action helps reduce the spread of many infections?",
+        options: [
+          "Washing hands with soap before preparing or eating food",
+          "Sharing an unwashed drinking cup",
+          "Leaving food uncovered near flies",
+          "Drinking water from an untreated source"
+        ],
+        answer: 0,
+        explanation: "Handwashing helps remove microbes and can reduce the spread of infectious diseases through food and contact."
+      },
+      {
+        id: 36,
+        grade: "Class 9",
+        chapter: "Why Do We Fall Ill?",
+        difficulty: "Moderate",
+        text: "Why can proper sewage disposal and clean drinking water improve community health?",
+        options: [
+          "They reduce opportunities for disease-causing microbes to spread",
+          "They make every disease hereditary",
+          "They eliminate the need for personal hygiene",
+          "They cause all microbes to become useful"
+        ],
+        answer: 0,
+        explanation: "Safe water and proper sanitation reduce exposure to disease-causing microorganisms and help limit the spread of infection."
+      },
+      {
+        id: 37,
+        grade: "Class 9",
+        chapter: "Why Do We Fall Ill?",
+        difficulty: "Easy",
+        text: "Which action can help reduce mosquito breeding around a home?",
+        options: [
+          "Allowing water to collect in uncovered containers",
+          "Removing or covering standing water in containers",
+          "Leaving water tanks open",
+          "Keeping drains blocked"
+        ],
+        answer: 1,
+        explanation: "Removing or covering standing water reduces places where mosquitoes can lay eggs and breed."
+      },
+      {
+        id: 38,
+        grade: "Class 10",
+        chapter: "Life Processes",
+        difficulty: "Easy",
+        text: "Which statement best describes a balanced diet?",
+        options: [
+          "It supplies needed nutrients, along with water and dietary fibre",
+          "It contains only carbohydrates",
+          "It contains only fruit juice",
+          "It excludes all sources of protein and fat"
+        ],
+        answer: 0,
+        explanation: "A balanced diet supplies the nutrients needed by the body, along with water and dietary fibre in suitable amounts."
+      },
+      {
+        id: 39,
+        grade: "Class 10",
+        chapter: "Life Processes",
+        difficulty: "Easy",
+        text: "Where does digestion of starch begin in humans?",
+        options: [
+          "In the mouth, with the help of salivary amylase",
+          "In the large intestine, with bile",
+          "In the lungs, with oxygen",
+          "In the kidneys, with urine"
+        ],
+        answer: 0,
+        explanation: "Saliva contains amylase, which begins the digestion of starch in the mouth."
+      },
+      {
+        id: 40,
+        grade: "Class 10",
+        chapter: "Life Processes",
+        difficulty: "Moderate",
+        text: "Which enzyme in the stomach begins the digestion of proteins?",
+        options: ["Pepsin", "Amylase", "Lipase", "Insulin"],
+        answer: 0,
+        explanation: "Pepsin begins protein digestion in the stomach. Hydrochloric acid provides the acidic conditions in which it works."
+      },
+      {
+        id: 41,
+        grade: "Class 10",
+        chapter: "Life Processes",
+        difficulty: "Moderate",
+        text: "What is an important role of bile in digestion?",
+        options: [
+          "It helps emulsify fats into smaller droplets",
+          "It digests starch into protein",
+          "It carries oxygen into the lungs",
+          "It produces saliva in the mouth"
+        ],
+        answer: 0,
+        explanation: "Bile helps break large fat globules into smaller droplets, making it easier for enzymes to digest fats."
+      },
+      {
+        id: 42,
+        grade: "Class 10",
+        chapter: "Life Processes",
+        difficulty: "Easy",
+        text: "What is a main function of the villi in the small intestine?",
+        options: [
+          "They increase the surface area for absorption of digested food",
+          "They pump air into the lungs",
+          "They filter urine from the blood",
+          "They produce red blood cells"
+        ],
+        answer: 0,
+        explanation: "The small intestine has many villi that increase its surface area and help absorb digested nutrients."
+      },
+      {
+        id: 43,
+        grade: "Class 10",
+        chapter: "Life Processes",
+        difficulty: "Easy",
+        text: "Where does the exchange of oxygen and carbon dioxide take place in the lungs?",
+        options: ["Alveoli", "Stomach", "Kidneys", "Oesophagus"],
+        answer: 0,
+        explanation: "The thin-walled alveoli provide a large surface area for gas exchange between the air and the blood."
+      },
+      {
+        id: 44,
+        grade: "Class 10",
+        chapter: "Life Processes",
+        difficulty: "Easy",
+        text: "What is a major role of the kidneys?",
+        options: [
+          "Filtering blood and helping remove nitrogenous wastes in urine",
+          "Digesting starch in the mouth",
+          "Pumping air into the lungs",
+          "Absorbing sunlight for the body"
+        ],
+        answer: 0,
+        explanation: "The kidneys filter the blood and help remove nitrogenous wastes and excess water as urine."
+      },
+      {
+        id: 45,
+        grade: "Class 10",
+        chapter: "Life Processes",
+        difficulty: "Moderate",
+        text: "During vigorous exercise, which substance may build up when muscle cells respire without enough oxygen?",
+        options: ["Lactic acid", "Bile", "Starch", "Saliva"],
+        answer: 0,
+        explanation: "When the oxygen supply is insufficient, muscle cells can respire anaerobically and produce lactic acid."
+      },
+      {
+        id: 46,
+        grade: "Class 10",
+        chapter: "Our Environment",
+        difficulty: "Easy",
+        text: "What role do bacteria and fungi often play in an ecosystem?",
+        options: [
+          "They act as decomposers and break down dead matter",
+          "They prevent all nutrients from being recycled",
+          "They make sunlight disappear",
+          "They are always top predators"
+        ],
+        answer: 0,
+        explanation: "Bacteria and fungi often act as decomposers, breaking down dead organisms and helping recycle materials in ecosystems."
+      },
+      {
+        id: 47,
+        grade: "Class 10",
+        chapter: "Our Environment",
+        difficulty: "Moderate",
+        text: "Approximately what fraction of energy at one trophic level is transferred to the next level?",
+        options: ["About 1%", "About 10%", "About 50%", "Nearly all of it"],
+        answer: 1,
+        explanation: "The 10% law states that only about one-tenth of the energy at one trophic level is passed to the next."
+      },
+      {
+        id: 48,
+        grade: "Class 10",
+        chapter: "Our Environment",
+        difficulty: "Moderate",
+        text: "Why can the concentration of a persistent pesticide be highest in a top predator?",
+        options: [
+          "It can increase at higher trophic levels through biological magnification",
+          "Top predators produce pesticides during digestion",
+          "Pesticides instantly disappear from producers",
+          "Predators receive no chemicals from their food"
+        ],
+        answer: 0,
+        explanation: "Some persistent chemicals accumulate in organisms and become more concentrated at higher trophic levels through biological magnification."
+      },
+      {
+        id: 49,
+        grade: "Class 10",
+        chapter: "Our Environment",
+        difficulty: "Easy",
+        text: "Which statement best describes many plastic bottles in the environment?",
+        options: [
+          "They are non-biodegradable and are not readily broken down by microorganisms",
+          "They are rapidly digested by humans",
+          "They always decompose completely in one day",
+          "They are a natural food source for all animals"
+        ],
+        answer: 0,
+        explanation: "Many plastics are non-biodegradable and can persist in the environment for a long time."
+      },
+      {
+        id: 50,
+        grade: "Class 10",
+        chapter: "Our Environment",
+        difficulty: "Easy",
+        text: "Which set of actions can help reduce the amount of waste we produce?",
+        options: [
+          "Reduce, reuse and recycle",
+          "Burn, bury and ignore",
+          "Buy, discard and replace",
+          "Mix all waste and release it into waterways"
+        ],
+        answer: 0,
+        explanation: "Reducing consumption, reusing items and recycling suitable materials can help limit waste and its effects on the environment."
+      }
+    ];
+
+    const responses = new Map();
+    let filteredQuestions = [...questions];
+    let currentIndex = 0;
+
+    const classFilter = document.getElementById("classFilter");
+    const topicFilter = document.getElementById("topicFilter");
+    const difficultyFilter = document.getElementById("difficultyFilter");
+
+    const questionBadges = document.getElementById("questionBadges");
+    const questionCount = document.getElementById("questionCount");
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsContainer = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const questionMap = document.getElementById("questionMap");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const statQuestions = document.getElementById("statQuestions");
+    const statAnswered = document.getElementById("statAnswered");
+    const statCorrect = document.getElementById("statCorrect");
+    const statAccuracy = document.getElementById("statAccuracy");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const progressTrack = document.getElementById("progressTrack");
+    const completionBanner = document.getElementById("completionBanner");
+
+    document.getElementById("allQuestionBadge").textContent = questions.length;
+
+    function addBadge(text, extraClass = "") {
+      const badge = document.createElement("span");
+      badge.className = `badge ${extraClass}`.trim();
+      badge.textContent = text;
+      questionBadges.appendChild(badge);
+    }
+
+    function showFeedback(question, selectedAnswer) {
+      const isCorrect = selectedAnswer === question.answer;
+      feedback.className = `feedback ${isCorrect ? "is-correct" : "is-incorrect"}`;
+      feedback.replaceChildren();
+
+      const title = document.createElement("div");
+      title.className = "feedback-title";
+      title.textContent = isCorrect
+        ? "Correct!"
+        : `Not quite — the correct answer is ${String.fromCharCode(65 + question.answer)}.`;
+
+      const explanation = document.createElement("div");
+      explanation.className = "feedback-explanation";
+      explanation.textContent = question.explanation;
+
+      const source = document.createElement("span");
+      source.className = "feedback-source";
+      source.textContent = `NCERT ${question.grade} • ${question.chapter}`;
+
+      feedback.append(title, explanation, source);
+      feedback.hidden = false;
+    }
+
+    function renderQuestion() {
+      questionBadges.replaceChildren();
+      optionsContainer.replaceChildren();
+      feedback.replaceChildren();
+      feedback.hidden = true;
+      feedback.className = "feedback";
+
+      const question = filteredQuestions[currentIndex];
+
+      if (!question) {
+        questionCount.textContent = "No matching questions";
+        questionTitle.textContent = "No questions match these filters.";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        shuffleBtn.disabled = true;
+        return;
+      }
+
+      addBadge(question.grade);
+      addBadge(question.chapter);
+      addBadge(question.difficulty, "difficulty");
+
+      questionCount.textContent = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      questionTitle.textContent = question.text;
+
+      const hasResponse = responses.has(question.id);
+      const selectedAnswer = responses.get(question.id);
+
+      question.options.forEach((optionText, index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.type = "button";
+        button.disabled = hasResponse;
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+
+        const text = document.createElement("span");
+        text.textContent = optionText;
+
+        button.append(letter, text);
+
+        if (hasResponse && index === question.answer) {
+          button.classList.add("is-correct");
+        }
+
+        if (hasResponse && index === selectedAnswer && selectedAnswer !== question.answer) {
+          button.classList.add("is-incorrect");
+        }
+
+        button.addEventListener("click", () => {
+          if (!responses.has(question.id)) {
+            responses.set(question.id, index);
+            renderAll();
+          }
+        });
+
+        optionsContainer.appendChild(button);
+      });
+
+      if (hasResponse) {
+        showFeedback(question, selectedAnswer);
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === filteredQuestions.length - 1;
+      shuffleBtn.disabled = filteredQuestions.length < 2;
+    }
+
+    function renderQuestionMap() {
+      questionMap.replaceChildren();
+
+      filteredQuestions.forEach((question, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "map-button";
+        button.textContent = String(index + 1);
+
+        if (index === currentIndex) {
+          button.classList.add("is-current");
+          button.setAttribute("aria-current", "step");
+        }
+
+        if (responses.has(question.id)) {
+          const isCorrect = responses.get(question.id) === question.answer;
+          button.classList.add(isCorrect ? "is-correct" : "is-wrong");
+          button.setAttribute(
+            "aria-label",
+            `Question ${index + 1}, ${isCorrect ? "answered correctly" : "answered incorrectly"}`
+          );
+        } else {
+          button.setAttribute("aria-label", `Go to question ${index + 1}`);
+        }
+
+        button.addEventListener("click", () => {
+          currentIndex = index;
+          renderAll();
+        });
+
+        questionMap.appendChild(button);
+      });
+    }
+
+    function updateStats() {
+      const total = filteredQuestions.length;
+      const answeredQuestions = filteredQuestions.filter((question) => responses.has(question.id));
+      const answered = answeredQuestions.length;
+      const correct = answeredQuestions.filter(
+        (question) => responses.get(question.id) === question.answer
+      ).length;
+      const accuracy = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+      const progress = total === 0 ? 0 : Math.round((answered / total) * 100);
+
+      statQuestions.textContent = total;
+      statAnswered.textContent = answered;
+      statCorrect.textContent = correct;
+      statAccuracy.textContent = `${accuracy}%`;
+
+      progressText.textContent = `${answered} / ${total} answered`;
+      progressFill.style.width = `${progress}%`;
+      progressTrack.setAttribute("aria-valuemax", String(total));
+      progressTrack.setAttribute("aria-valuenow", String(answered));
+
+      resetBtn.disabled = responses.size === 0;
+
+      const isComplete = total > 0 && answered === total;
+      completionBanner.hidden = !isComplete;
+
+      if (isComplete) {
+        completionBanner.textContent =
+          `View complete — you scored ${correct} out of ${total} (${accuracy}%). ` +
+          "Use the question map to review your answers.";
+      }
+    }
+
+    function renderAll() {
+      renderQuestion();
+      renderQuestionMap();
+      updateStats();
+    }
+
+    function applyFilters() {
+      const selectedClass = classFilter.value;
+      const selectedTopic = topicFilter.value;
+      const selectedDifficulty = difficultyFilter.value;
+
+      filteredQuestions = questions.filter((question) => {
+        const matchesClass = selectedClass === "all" || question.grade === selectedClass;
+        const matchesTopic = selectedTopic === "all" || question.chapter === selectedTopic;
+        const matchesDifficulty =
+          selectedDifficulty === "all" || question.difficulty === selectedDifficulty;
+
+        return matchesClass && matchesTopic && matchesDifficulty;
+      });
+
+      currentIndex = 0;
+      renderAll();
+    }
+
+    classFilter.addEventListener("change", applyFilters);
+    topicFilter.addEventListener("change", applyFilters);
+    difficultyFilter.addEventListener("change", applyFilters);
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderAll();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex += 1;
+        renderAll();
+      }
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      for (let i = filteredQuestions.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+
+      currentIndex = 0;
+      renderAll();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      responses.clear();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

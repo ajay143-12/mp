@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Diseases &amp; Vaccines | NCERT Classes 8–10</title>
+
+  <style>
+    :root {
+      --ink: #1d2a44;
+      --muted: #68758c;
+      --blue: #3478e5;
+      --blue-dark: #215fc4;
+      --line: #e4eaf3;
+      --green: #18885c;
+      --green-soft: #e7f7ef;
+      --red: #c74646;
+      --red-soft: #fff0ef;
+      --shadow: 0 16px 42px rgba(40, 65, 105, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 0%, #eaf3ff 0, transparent 31rem),
+        linear-gradient(180deg, #f6f9ff 0%, #f7f8fc 45%, #f2f5fa 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 30px auto 42px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 52px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      background: linear-gradient(125deg, #e7f3ff 0%, #e8edff 53%, #f1edff 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -55px;
+      bottom: -160px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(86, 122, 201, 0.12);
+      border-radius: 50%;
+      content: "";
+      box-shadow:
+        0 0 0 34px rgba(86, 122, 201, 0.035),
+        0 0 0 70px rgba(86, 122, 201, 0.025);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      color: #4269a7;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4c87e8;
+      box-shadow: 0 0 0 5px rgba(76, 135, 232, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      color: #172640;
+      font-size: clamp(2.2rem, 6vw, 4.1rem);
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+
+    h1 span {
+      color: #3877db;
+    }
+
+    .hero-description {
+      max-width: 730px;
+      margin: 18px 0 0;
+      color: #52627d;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      line-height: 1.7;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    .hero-chip {
+      padding: 8px 12px;
+      border: 1px solid rgba(71, 108, 176, 0.15);
+      border-radius: 999px;
+      color: #385c96;
+      background: rgba(255, 255, 255, 0.64);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    main {
+      margin-top: 22px;
+    }
+
+    .scope-note {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border: 1px solid #dce7f9;
+      border-radius: 17px;
+      color: #405473;
+      background: #f0f6ff;
+      line-height: 1.55;
+    }
+
+    .scope-icon {
+      display: grid;
+      flex: 0 0 27px;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: #5388dc;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .scope-note strong {
+      color: #244b85;
+    }
+
+    .filter-card,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-card {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(155px, 0.75fr);
+      gap: 13px;
+      align-items: end;
+      margin-bottom: 20px;
+      padding: 18px;
+    }
+
+    .filter-field label {
+      display: block;
+      margin: 0 0 7px;
+      color: #596880;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .filter-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 36px 10px 12px;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fbfcfe;
+      cursor: pointer;
+    }
+
+    .filter-field select:focus {
+      border-color: #77a4eb;
+      box-shadow: 0 0 0 3px rgba(74, 132, 225, 0.14);
+    }
+
+    .showing-count {
+      align-self: center;
+      justify-self: end;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-card {
+      min-width: 0;
+      padding: clamp(20px, 3vw, 30px);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .question-count {
+      margin: 0 0 11px;
+      color: #77839a;
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #48617f;
+      background: #f0f4f9;
+      font-size: 0.73rem;
+      font-weight: 750;
+    }
+
+    .tag.grade {
+      color: #385f9f;
+      background: #eaf2ff;
+    }
+
+    .tag.topic {
+      color: #62549a;
+      background: #f0edff;
+    }
+
+    .tag.difficulty.easy {
+      color: #14734d;
+      background: #e7f7ef;
+    }
+
+    .tag.difficulty.moderate {
+      color: #9b6716;
+      background: #fff4dc;
+    }
+
+    .serial {
+      display: grid;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid #dce8fb;
+      border-radius: 15px;
+      color: #3972cd;
+      background: #f0f6ff;
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .question-text {
+      margin: 0 0 21px;
+      color: #1b2942;
+      font-size: clamp(1.15rem, 2.5vw, 1.48rem);
+      letter-spacing: -0.02em;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      width: 100%;
+      min-height: 57px;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border: 1px solid #e1e7f0;
+      border-radius: 14px;
+      color: #33425c;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+
+    .option:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #93b4ec;
+      background: #f8fbff;
+    }
+
+    .option:focus-visible,
+    .nav-button:focus-visible,
+    .map-button:focus-visible,
+    .utility-button:focus-visible {
+      outline: 3px solid rgba(65, 126, 223, 0.28);
+      outline-offset: 2px;
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: grid;
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 9px;
+      color: #64738b;
+      background: #f0f3f8;
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .option-mark {
+      flex: 0 0 22px;
+      color: transparent;
+      font-size: 1rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .option.correct {
+      border-color: #83d3aa;
+      color: #166a49;
+      background: var(--green-soft);
+    }
+
+    .option.correct .option-letter {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .option.correct .option-mark {
+      color: var(--green);
+    }
+
+    .option.incorrect {
+      border-color: #f0a09b;
+      color: #9c3030;
+      background: var(--red-soft);
+    }
+
+    .option.incorrect .option-letter {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .option.incorrect .option-mark {
+      color: var(--red);
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      line-height: 1.55;
+    }
+
+    .feedback.good {
+      border-color: #c5ead5;
+      color: #236647;
+      background: #effaf4;
+    }
+
+    .feedback.bad {
+      border-color: #f1d0ce;
+      color: #813d3a;
+      background: #fff6f5;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .feedback p {
+      margin: 0;
+      font-size: 0.93rem;
+    }
+
+    .source-line {
+      margin-top: 15px;
+      color: #8490a2;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 25px;
+      padding-top: 19px;
+      border-top: 1px solid #edf0f5;
+    }
+
+    .nav-button,
+    .utility-button {
+      min-height: 43px;
+      padding: 10px 15px;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      color: #40516c;
+      background: #fff;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-button:hover:not(:disabled),
+    .utility-button:hover {
+      transform: translateY(-1px);
+      border-color: #a9c2e9;
+      background: #f5f9ff;
+    }
+
+    .nav-button.primary,
+    .utility-button.primary {
+      border-color: var(--blue);
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .nav-button.primary:hover:not(:disabled),
+    .utility-button.primary:hover {
+      border-color: var(--blue-dark);
+      background: var(--blue-dark);
+    }
+
+    .nav-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      border: 1px dashed #cbd7e8;
+      border-radius: 16px;
+      color: var(--muted);
+      background: #fafcff;
+      text-align: center;
+    }
+
+    .side-column {
+      display: grid;
+      gap: 17px;
+    }
+
+    .side-card {
+      padding: 20px;
+    }
+
+    .side-title {
+      margin: 0 0 15px;
+      color: #24334d;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      color: #6d7b91;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      overflow: hidden;
+      height: 10px;
+      border-radius: 999px;
+      background: #edf1f7;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4c91ea, #5d76dc);
+      transition: width 0.25s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .stat {
+      padding: 11px 8px;
+      border-radius: 12px;
+      background: #f6f8fc;
+      text-align: center;
+    }
+
+    .stat-value {
+      display: block;
+      color: #273752;
+      font-size: 1.08rem;
+      font-weight: 850;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 3px;
+      color: #7b8799;
+      font-size: 0.69rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .map-button {
+      min-width: 0;
+      aspect-ratio: 1 / 1;
+      border: 1px solid #e1e7f0;
+      border-radius: 10px;
+      color: #617089;
+      background: #fafbfd;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .map-button:hover {
+      border-color: #8aafe9;
+    }
+
+    .map-button.current {
+      outline: 2px solid #4c87e8;
+      outline-offset: 1px;
+      color: #245ba7;
+      background: #eaf2ff;
+    }
+
+    .map-button.correct {
+      border-color: #b9e5cb;
+      color: #16734b;
+      background: #eaf8f0;
+    }
+
+    .map-button.wrong {
+      border-color: #f0c5c1;
+      color: #a33b37;
+      background: #fff0ee;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 13px;
+      color: #7c8799;
+      font-size: 0.72rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d9e0eb;
+    }
+
+    .legend-dot.green {
+      background: #42b67b;
+    }
+
+    .legend-dot.red {
+      background: #dc6962;
+    }
+
+    .utility-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .utility-button {
+      padding-inline: 9px;
+      font-size: 0.82rem;
+    }
+
+    .utility-button.full {
+      grid-column: 1 / -1;
+    }
+
+    .summary-box {
+      padding: 19px;
+      border: 1px solid #d8e5fc;
+      border-radius: 17px;
+      color: #36537f;
+      background: linear-gradient(140deg, #f0f6ff, #f7f5ff);
+    }
+
+    .summary-box h2 {
+      margin: 0 0 7px;
+      color: #244c85;
+      font-size: 1rem;
+    }
+
+    .summary-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 15px 4px 0;
+      color: #78859a;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    footer strong {
+      color: #50627e;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .side-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .summary-box {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .page {
+        width: min(100% - 20px, 600px);
+        margin-top: 10px;
+      }
+
+      .hero {
+        border-radius: 22px;
+      }
+
+      .filter-card {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+      }
+
+      .showing-count {
+        justify-self: start;
+        text-align: left;
+      }
+
+      .side-column {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-box {
+        grid-column: auto;
+      }
+
+      .quiz-card {
+        padding: 18px;
+      }
+
+      .question-header {
+        margin-bottom: 19px;
+      }
+
+      .map-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+
+      .nav-button {
+        padding-inline: 12px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .filter-card {
+        grid-template-columns: 1fr;
+      }
+
+      .showing-count {
+        align-self: start;
+      }
+
+      .map-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .nav-controls {
+        gap: 8px;
+      }
+
+      .nav-button {
+        padding-inline: 9px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          NCERT-only practice · Classes VIII–X
+        </p>
+
+        <h1>Human Diseases <span>&amp; Vaccines</span></h1>
+
+        <p class="hero-description">
+          Practise school-level questions on pathogens, disease transmission,
+          prevention, immunity, vaccination, antibiotics and sexually transmitted
+          diseases.
+        </p>
+
+        <div class="hero-chips">
+          <span class="hero-chip" id="totalChip">50 fresh MCQs</span>
+          <span class="hero-chip">Easy to moderate</span>
+          <span class="hero-chip">Instant explanations</span>
+          <span class="hero-chip">Works offline</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="scope-note">
+        <span class="scope-icon" aria-hidden="true">i</span>
+        <div>
+          <strong>Scope note:</strong> This quiz uses relevant topics from
+          <em>Microorganisms: Friend and Foe</em> (Class VIII),
+          <em>Why Do We Fall Ill?</em> (Class IX), and
+          <em>How do Organisms Reproduce?</em> (Class X). NCERT Class X contributes
+          mainly the sexually transmitted disease questions; vaccine content is
+          mainly from Classes VIII–IX.
+        </div>
+      </div>
+
+      <section class="filter-card" aria-label="Question filters">
+        <div class="filter-field">
+          <label for="classFilter">NCERT class</label>
+          <select id="classFilter">
+            <option value="all">All classes</option>
+            <option value="Class VIII">Class VIII</option>
+            <option value="Class IX">Class IX</option>
+            <option value="Class X">Class X</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="topicFilter">Topic</label>
+          <select id="topicFilter">
+            <option value="all">All topics</option>
+            <option value="Microorganisms &amp; pathogens">Microorganisms &amp; pathogens</option>
+            <option value="Disease concepts">Disease concepts</option>
+            <option value="Modes of transmission">Modes of transmission</option>
+            <option value="Vaccines &amp; immunity">Vaccines &amp; immunity</option>
+            <option value="Prevention &amp; treatment">Prevention &amp; treatment</option>
+            <option value="Sexually transmitted diseases">Sexually transmitted diseases</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="difficultyFilter">Difficulty</label>
+          <select id="difficultyFilter">
+            <option value="all">All levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Moderate">Moderate</option>
+          </select>
+        </div>
+
+        <div class="showing-count" id="showingCount" aria-live="polite"></div>
+      </section>
+
+      <div class="main-grid">
+        <section class="panel quiz-card" aria-label="Human diseases and vaccines quiz">
+          <div class="question-header">
+            <div>
+              <p class="question-count" id="questionCount">Question 1 of 50</p>
+              <div class="tag-row">
+                <span class="tag grade" id="gradeTag"></span>
+                <span class="tag topic" id="topicTag"></span>
+                <span class="tag difficulty easy" id="difficultyTag"></span>
+              </div>
+            </div>
+
+            <div class="serial" id="serialNumber" aria-label="Question number">Q1</div>
+          </div>
+
+          <div id="questionView">
+            <h2 class="question-text" id="questionText"></h2>
+            <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            <div class="source-line" id="sourceLine"></div>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            No questions match those filters. Try changing one of the selections above.
+          </div>
+
+          <div class="nav-controls">
+            <button class="nav-button" id="previousButton" type="button">← Previous</button>
+            <button class="nav-button primary" id="nextButton" type="button">Next →</button>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel side-card" aria-label="Quiz progress">
+            <h2 class="side-title">Your progress</h2>
+
+            <div class="progress-head">
+              <span id="answeredLabel">0 / 50 answered</span>
+              <span id="accuracyLabel">0% correct</span>
+            </div>
+
+            <div class="progress-track" aria-label="Quiz completion">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat">
+                <span class="stat-value" id="answeredStat">0</span>
+                <span class="stat-label">Answered</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="correctStat">0</span>
+                <span class="stat-label">Correct</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="remainingStat">50</span>
+                <span class="stat-label">Left</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel side-card" aria-label="Question map">
+            <h2 class="side-title">Question map</h2>
+            <div class="map-grid" id="questionMap"></div>
+
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-dot"></span>Not answered</span>
+              <span class="legend-item"><span class="legend-dot green"></span>Correct</span>
+              <span class="legend-item"><span class="legend-dot red"></span>Incorrect</span>
+            </div>
+          </section>
+
+          <section class="panel side-card" aria-label="Quiz controls">
+            <h2 class="side-title">Quiz controls</h2>
+            <div class="utility-row">
+              <button class="utility-button" id="shuffleButton" type="button">Shuffle order</button>
+              <button class="utility-button" id="resetButton" type="button">Reset quiz</button>
+              <button class="utility-button primary full" id="finishButton" type="button">
+                View summary
+              </button>
+            </div>
+          </section>
+
+          <section class="summary-box" id="summaryBox" aria-live="polite" hidden>
+            <h2 id="summaryTitle">Practice summary</h2>
+            <p id="summaryText"></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <strong>Reference scope:</strong> NCERT Science topics for Classes VIII–X.
+      Chapter references appear with each question. These are original practice
+      questions, not official NCERT questions or medical advice.
+    </footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        grade: "Class VIII",
+        topic: "Microorganisms & pathogens",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "What is a microorganism that causes a disease called?",
+        options: ["A vaccine", "A pathogen", "An antibody", "A nutrient"],
+        answer: 1,
+        explanation: "A disease-causing microorganism is called a pathogen."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Microorganisms & pathogens",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "Which group contains microorganisms that can cause human diseases?",
+        options: [
+          "Bacteria, viruses, protozoa and fungi",
+          "Only algae",
+          "Only useful bacteria",
+          "Only insects"
+        ],
+        answer: 0,
+        explanation: "Disease-causing microorganisms include bacteria, viruses, protozoa and some fungi."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Microorganisms & pathogens",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "The common cold is caused by which type of microorganism?",
+        options: ["Virus", "Fungus", "Protozoan", "Alga"],
+        answer: 0,
+        explanation: "The common cold is caused by a virus."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Microorganisms & pathogens",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "Cholera is caused by which type of microorganism?",
+        options: ["Bacterium", "Virus", "Fungus", "Alga"],
+        answer: 0,
+        explanation: "Cholera is a bacterial disease."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Modes of transmission",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "A person becomes ill after drinking water contaminated with cholera-causing microbes. How were the microbes transmitted?",
+        options: [
+          "Through contaminated water",
+          "Through sunlight",
+          "Through sound",
+          "Through inheritance"
+        ],
+        answer: 0,
+        explanation: "Disease-causing microorganisms can spread through contaminated water."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Modes of transmission",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "The common cold can spread when infected droplets enter the air during coughing or sneezing. Which route is this?",
+        options: ["Air", "Soil", "Food nutrients", "Inheritance"],
+        answer: 0,
+        explanation: "Some disease-causing microorganisms spread through the air in droplets from an infected person."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Modes of transmission",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "How can a housefly help spread disease-causing microorganisms?",
+        options: [
+          "It can carry microbes from waste to uncovered food.",
+          "It produces antibodies in food.",
+          "It changes viruses into bacteria.",
+          "It removes all microbes from food."
+        ],
+        answer: 0,
+        explanation: "Microbes can stick to a housefly and be transferred from garbage or waste to uncovered food."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Modes of transmission",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "Which insect can carry the microorganism that causes malaria?",
+        options: ["Mosquito", "Butterfly", "Silkworm", "Honeybee"],
+        answer: 0,
+        explanation: "Mosquitoes can act as carriers of the malaria-causing parasite."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Modes of transmission",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "An organism that carries disease-causing microbes from one place or host to another is called what?",
+        options: ["A vector", "An antibody", "A vaccine", "A nutrient"],
+        answer: 0,
+        explanation: "A vector is an organism that carries disease-causing microorganisms to another host or place."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Prevention & treatment",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "Why should food be kept covered?",
+        options: [
+          "To stop flies and dust from contaminating it",
+          "To make it produce antibodies",
+          "To turn bacteria into vitamins",
+          "To prevent it from containing water"
+        ],
+        answer: 0,
+        explanation: "Keeping food covered helps prevent flies and dust from carrying disease-causing microbes onto it."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Prevention & treatment",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "Which everyday habit helps reduce the spread of disease-causing microbes?",
+        options: [
+          "Washing hands with soap",
+          "Sharing unwashed utensils",
+          "Leaving food uncovered",
+          "Drinking unsafe water"
+        ],
+        answer: 0,
+        explanation: "Handwashing helps remove microbes and reduces their spread to food and people."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Vaccines & immunity",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "In the simple NCERT explanation of vaccination, what may a vaccine contain?",
+        options: [
+          "Dead or weakened disease-causing microbes",
+          "Only digestive juices",
+          "Healthy red blood cells",
+          "Food contaminated with active pathogens"
+        ],
+        answer: 0,
+        explanation: "The NCERT explanation describes vaccines made using dead or weakened microbes to help the body develop protection."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Vaccines & immunity",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "What does the body produce to fight a disease-causing microbe after vaccination?",
+        options: ["Antibodies", "Starch", "Bile", "Chlorophyll"],
+        answer: 0,
+        explanation: "Vaccination helps the body produce antibodies that act against the disease-causing microbe."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Vaccines & immunity",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "Edward Jenner is known for developing a vaccine against which disease?",
+        options: ["Smallpox", "Malaria", "Ringworm", "Cholera"],
+        answer: 0,
+        explanation: "Edward Jenner is known for developing a vaccine against smallpox."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Prevention & treatment",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Microorganisms: Friend and Foe",
+        question: "Who discovered penicillin?",
+        options: [
+          "Alexander Fleming",
+          "Edward Jenner",
+          "Louis Pasteur",
+          "Robert Hooke"
+        ],
+        answer: 0,
+        explanation: "Alexander Fleming discovered penicillin, an antibiotic."
+      },
+
+      {
+        grade: "Class IX",
+        topic: "Disease concepts",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What is an infectious disease?",
+        options: [
+          "A disease caused by an infectious agent that can spread between hosts",
+          "A condition that can never affect health",
+          "A normal stage of digestion",
+          "A disease found only in plants"
+        ],
+        answer: 0,
+        explanation: "Infectious diseases are caused by infectious agents and can spread from one person or host to another."
+      },
+      {
+        grade: "Class IX",
+        topic: "Disease concepts",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which statement best describes a non-infectious disease?",
+        options: [
+          "It does not spread from person to person like an infectious disease.",
+          "It is always carried by mosquitoes.",
+          "It is always caused by bacteria.",
+          "It always spreads through air."
+        ],
+        answer: 0,
+        explanation: "Non-infectious diseases do not spread from one person to another in the way infectious diseases do."
+      },
+      {
+        grade: "Class IX",
+        topic: "Disease concepts",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What is generally true of an acute disease?",
+        options: [
+          "It lasts for a relatively short time.",
+          "It always lasts for a person's entire life.",
+          "It can never have symptoms.",
+          "It only affects the skin."
+        ],
+        answer: 0,
+        explanation: "Acute diseases generally last for a relatively short period."
+      },
+      {
+        grade: "Class IX",
+        topic: "Disease concepts",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What is generally true of a chronic disease?",
+        options: [
+          "It lasts for a long time.",
+          "It always ends within a few minutes.",
+          "It is always spread by a housefly.",
+          "It only affects animals."
+        ],
+        answer: 0,
+        explanation: "Chronic diseases last for a long time and can have long-term effects on a person's health."
+      },
+      {
+        grade: "Class IX",
+        topic: "Disease concepts",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which description of health is closest to the NCERT explanation?",
+        options: [
+          "Well-being that includes physical, mental and social aspects",
+          "Only the absence of a fever",
+          "Only the ability to exercise",
+          "The absence of all microorganisms from the body"
+        ],
+        answer: 0,
+        explanation: "Health includes physical, mental and social well-being, not merely the absence of a particular symptom."
+      },
+      {
+        grade: "Class IX",
+        topic: "Disease concepts",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What are symptoms of a disease?",
+        options: [
+          "Changes or indications that show a person may be unwell",
+          "The medicines used to treat every disease",
+          "The microbes that live in soil",
+          "The vaccines given to plants"
+        ],
+        answer: 0,
+        explanation: "Symptoms are indications that a person may be unwell and can help identify a disease."
+      },
+      {
+        grade: "Class IX",
+        topic: "Microorganisms & pathogens",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which group contains types of disease-causing agents discussed in NCERT?",
+        options: [
+          "Viruses, bacteria, fungi, protozoa and worms",
+          "Only vitamins and minerals",
+          "Only plant tissues",
+          "Only antibodies and hormones"
+        ],
+        answer: 0,
+        explanation: "Disease-causing agents include viruses, bacteria, fungi, protozoa and worms."
+      },
+      {
+        grade: "Class IX",
+        topic: "Microorganisms & pathogens",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Tuberculosis is caused by which type of pathogen?",
+        options: ["Bacterium", "Protozoan", "Fungus", "Worm"],
+        answer: 0,
+        explanation: "Tuberculosis is a bacterial disease."
+      },
+      {
+        grade: "Class IX",
+        topic: "Microorganisms & pathogens",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Malaria is caused by which type of organism?",
+        options: ["Protozoan", "Bacterium", "Fungus", "Alga"],
+        answer: 0,
+        explanation: "Malaria is caused by the protozoan parasite Plasmodium."
+      },
+      {
+        grade: "Class IX",
+        topic: "Microorganisms & pathogens",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Ringworm is caused by which type of pathogen?",
+        options: ["Fungus", "Virus", "Protozoan", "Worm"],
+        answer: 0,
+        explanation: "Ringworm is a fungal infection."
+      },
+      {
+        grade: "Class IX",
+        topic: "Modes of transmission",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "A disease-causing microbe spreads in droplets released when an infected person coughs or sneezes. Which route is involved?",
+        options: ["Air", "Inheritance", "Sunlight", "Food digestion"],
+        answer: 0,
+        explanation: "Some infectious diseases spread through the air in droplets released by coughing or sneezing."
+      },
+      {
+        grade: "Class IX",
+        topic: "Modes of transmission",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which route can spread diseases such as cholera?",
+        options: [
+          "Contaminated water",
+          "Clean air",
+          "Sunlight",
+          "Sound waves"
+        ],
+        answer: 0,
+        explanation: "Cholera can spread through water contaminated with disease-causing microbes."
+      },
+      {
+        grade: "Class IX",
+        topic: "Modes of transmission",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Malaria is commonly spread to humans by which carrier?",
+        options: ["Mosquito", "Housefly", "Earthworm", "Honeybee"],
+        answer: 0,
+        explanation: "A mosquito acts as a carrier of the parasite that causes malaria."
+      },
+      {
+        grade: "Class IX",
+        topic: "Prevention & treatment",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Why can removing stagnant water help prevent malaria?",
+        options: [
+          "It reduces places where mosquitoes can breed.",
+          "It kills every protozoan in the human body.",
+          "It produces antibodies in water.",
+          "It prevents all diseases from spreading through air."
+        ],
+        answer: 0,
+        explanation: "Removing stagnant water can reduce mosquito breeding sites and help control mosquito-borne disease."
+      },
+      {
+        grade: "Class IX",
+        topic: "Modes of transmission",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "If disease-causing microbes pass directly from an infected person to another through physical contact, which route is involved?",
+        options: [
+          "Direct contact",
+          "Contaminated soil only",
+          "Inheritance",
+          "Transpiration"
+        ],
+        answer: 0,
+        explanation: "Some infectious diseases can spread through direct contact with an infected person."
+      },
+      {
+        grade: "Class IX",
+        topic: "Prevention & treatment",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which combination helps reduce the spread of infectious diseases in a community?",
+        options: [
+          "Safe water, sanitation and clean surroundings",
+          "Uncovered food and unsafe drinking water",
+          "More stagnant water and open waste",
+          "Sharing unclean utensils"
+        ],
+        answer: 0,
+        explanation: "Public hygiene measures such as safe water, sanitation and clean surroundings help reduce disease spread."
+      },
+      {
+        grade: "Class IX",
+        topic: "Prevention & treatment",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which public health measure is especially important for reducing water-borne diseases?",
+        options: [
+          "Providing clean drinking water and proper sewage disposal",
+          "Allowing sewage to mix with drinking water",
+          "Leaving water containers uncovered",
+          "Using antibiotics for every illness"
+        ],
+        answer: 0,
+        explanation: "Clean drinking water and proper sewage disposal help prevent microbes from spreading through water."
+      },
+      {
+        grade: "Class IX",
+        topic: "Prevention & treatment",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Why may avoiding crowded places help when a disease spreads through air?",
+        options: [
+          "It can reduce exposure to infectious droplets.",
+          "It makes the body produce food.",
+          "It removes all microbes from the environment.",
+          "It prevents diseases caused by contaminated water only."
+        ],
+        answer: 0,
+        explanation: "Avoiding crowded places can reduce exposure to infectious droplets when a disease spreads through air."
+      },
+      {
+        grade: "Class IX",
+        topic: "Vaccines & immunity",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What is the main purpose of vaccination?",
+        options: [
+          "To help the body develop protection against a particular infectious disease",
+          "To replace the body's blood",
+          "To cure every disease immediately",
+          "To digest food more quickly"
+        ],
+        answer: 0,
+        explanation: "Vaccination prepares the body's defenses against a particular infectious disease."
+      },
+      {
+        grade: "Class IX",
+        topic: "Vaccines & immunity",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which substances does the body make to act against a specific disease-causing microbe?",
+        options: ["Antibodies", "Starch", "Bile salts", "Chlorophyll"],
+        answer: 0,
+        explanation: "The body makes antibodies that act against disease-causing microbes."
+      },
+      {
+        grade: "Class IX",
+        topic: "Vaccines & immunity",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "How can immune memory help if the same pathogen enters the body again?",
+        options: [
+          "The body can recognise it and respond more quickly.",
+          "The body forgets how to make antibodies.",
+          "The pathogen is changed into a vaccine.",
+          "The body stops all immune responses."
+        ],
+        answer: 0,
+        explanation: "After an earlier exposure, the body's immune system can remember the pathogen and respond more quickly if it encounters it again."
+      },
+      {
+        grade: "Class IX",
+        topic: "Vaccines & immunity",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Why does vaccination usually target a particular disease?",
+        options: [
+          "The protection developed is directed against a particular disease-causing agent.",
+          "One vaccine removes every type of microbe from the body.",
+          "Vaccines work only against non-infectious diseases.",
+          "Vaccination prevents the body from making antibodies."
+        ],
+        answer: 0,
+        explanation: "Vaccination helps the body develop protection directed against the disease-causing agent used for that vaccine."
+      },
+      {
+        grade: "Class IX",
+        topic: "Prevention & treatment",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Why are antibiotics not effective against the viruses that cause illnesses such as the common cold?",
+        options: [
+          "Antibiotics act against bacteria, not viruses.",
+          "Viruses are killed by drinking water.",
+          "Antibiotics only work in plants.",
+          "Viruses are a type of antibody."
+        ],
+        answer: 0,
+        explanation: "Antibiotics act against bacteria and do not work against viruses."
+      },
+      {
+        grade: "Class IX",
+        topic: "Prevention & treatment",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Why should antibiotics be taken only on the advice of a qualified medical professional?",
+        options: [
+          "They should be used appropriately for the illness being treated.",
+          "They prevent every viral infection.",
+          "They are a substitute for vaccines.",
+          "They should be taken for every fever."
+        ],
+        answer: 0,
+        explanation: "Antibiotics should be used appropriately; they are not useful for every illness, including viral infections."
+      },
+      {
+        grade: "Class IX",
+        topic: "Vaccines & immunity",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which disease is an example of one that can be prevented by vaccination?",
+        options: ["Polio", "Ringworm", "A broken bone", "A sprain"],
+        answer: 0,
+        explanation: "Polio is an infectious disease for which vaccination is used as a preventive measure."
+      },
+      {
+        grade: "Class IX",
+        topic: "Vaccines & immunity",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What does immunisation mean in this context?",
+        options: [
+          "Developing protection against a disease, commonly through vaccination",
+          "Spreading a disease to another person",
+          "Removing all useful microbes from the body",
+          "Digesting a vaccine as food"
+        ],
+        answer: 0,
+        explanation: "Immunisation means developing protection against a disease, often through vaccination."
+      },
+      {
+        grade: "Class IX",
+        topic: "Vaccines & immunity",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Why is a routine vaccine generally given before a person gets the disease it is meant to prevent?",
+        options: [
+          "It gives the body time to develop protective immunity.",
+          "It removes the need for the immune system.",
+          "It acts as food for the pathogen.",
+          "It treats every active infection immediately."
+        ],
+        answer: 0,
+        explanation: "Vaccination is a preventive measure that helps the body develop protection before it encounters the disease-causing microbe."
+      },
+      {
+        grade: "Class IX",
+        topic: "Prevention & treatment",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Why is it useful to identify the cause of an infectious disease before choosing a medicine?",
+        options: [
+          "Different disease-causing agents may require different treatment approaches.",
+          "Every pathogen is treated by the same antibiotic.",
+          "The cause has no connection to treatment.",
+          "Vaccines are used to treat every active infection."
+        ],
+        answer: 0,
+        explanation: "Different infectious diseases can be caused by different agents, so identifying the cause helps guide appropriate treatment."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Sexually transmitted diseases",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What does the abbreviation STD stand for?",
+        options: [
+          "Sexually transmitted disease",
+          "Short-term digestive disorder",
+          "Systemic tissue deficiency",
+          "Seasonal transport disease"
+        ],
+        answer: 0,
+        explanation: "STD stands for sexually transmitted disease."
+      },
+      {
+        grade: "Class X",
+        topic: "Sexually transmitted diseases",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Gonorrhoea and syphilis are caused by which type of pathogen?",
+        options: ["Bacteria", "Protozoa", "Fungi", "Worms"],
+        answer: 0,
+        explanation: "NCERT identifies gonorrhoea and syphilis as bacterial sexually transmitted diseases."
+      },
+      {
+        grade: "Class X",
+        topic: "Sexually transmitted diseases",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Which disease is caused by HIV?",
+        options: ["AIDS", "Malaria", "Ringworm", "Cholera"],
+        answer: 0,
+        explanation: "HIV is the virus associated with AIDS."
+      },
+      {
+        grade: "Class X",
+        topic: "Sexually transmitted diseases",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "HIV belongs to which type of pathogen?",
+        options: ["Virus", "Bacterium", "Fungus", "Protozoan"],
+        answer: 0,
+        explanation: "HIV is a virus."
+      },
+      {
+        grade: "Class X",
+        topic: "Sexually transmitted diseases",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "How can some sexually transmitted diseases spread from one person to another?",
+        options: [
+          "Through sexual contact",
+          "Through sunlight",
+          "Through hearing someone's voice",
+          "Through normal digestion"
+        ],
+        answer: 0,
+        explanation: "Sexual contact can transmit sexually transmitted diseases."
+      },
+      {
+        grade: "Class X",
+        topic: "Sexually transmitted diseases",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Besides sexual contact, which can be a route for the transmission of HIV?",
+        options: [
+          "Contact with infected blood or contaminated needles",
+          "Sharing clean drinking water",
+          "Being in the same room",
+          "Touching an uninfected surface"
+        ],
+        answer: 0,
+        explanation: "HIV can also be transmitted through infected blood or contaminated needles."
+      },
+      {
+        grade: "Class X",
+        topic: "Sexually transmitted diseases",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "How can condoms help protect reproductive health?",
+        options: [
+          "They can reduce the risk of pregnancy and some sexually transmitted infections.",
+          "They treat infections after they occur.",
+          "They produce antibodies against every disease.",
+          "They prevent every illness, whether infectious or not."
+        ],
+        answer: 0,
+        explanation: "Condoms are a barrier method that can help prevent pregnancy and reduce the risk of some sexually transmitted infections."
+      },
+      {
+        grade: "Class X",
+        topic: "Sexually transmitted diseases",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Which situation does not transmit HIV?",
+        options: [
+          "Shaking hands with a person living with HIV",
+          "Receiving infected blood",
+          "Sharing a contaminated needle",
+          "Unprotected sexual contact"
+        ],
+        answer: 0,
+        explanation: "HIV is not spread by casual contact such as shaking hands."
+      }
+    ];
+
+    const totalQuestions = questions.length;
+
+    const classFilter = document.getElementById("classFilter");
+    const topicFilter = document.getElementById("topicFilter");
+    const difficultyFilter = document.getElementById("difficultyFilter");
+
+    const questionCount = document.getElementById("questionCount");
+    const serialNumber = document.getElementById("serialNumber");
+    const gradeTag = document.getElementById("gradeTag");
+    const topicTag = document.getElementById("topicTag");
+    const difficultyTag = document.getElementById("difficultyTag");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const sourceLine = document.getElementById("sourceLine");
+    const questionView = document.getElementById("questionView");
+    const emptyState = document.getElementById("emptyState");
+    const questionMap = document.getElementById("questionMap");
+
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
+    const shuffleButton = document.getElementById("shuffleButton");
+    const resetButton = document.getElementById("resetButton");
+    const finishButton = document.getElementById("finishButton");
+
+    document.getElementById("totalChip").textContent =
+      `${totalQuestions} fresh MCQs`;
+
+    let answers = Array(totalQuestions).fill(null);
+    let order = questions.map((_, index) => index);
+    let visibleIds = [];
+    let currentPosition = 0;
+
+    function applyFilters() {
+      const previousId = visibleIds[currentPosition];
+      const selectedClass = classFilter.value;
+      const selectedTopic = topicFilter.value;
+      const selectedDifficulty = difficultyFilter.value;
+
+      visibleIds = order.filter((id) => {
+        const question = questions[id];
+
+        const classMatches =
+          selectedClass === "all" || question.grade === selectedClass;
+        const topicMatches =
+          selectedTopic === "all" || question.topic === selectedTopic;
+        const difficultyMatches =
+          selectedDifficulty === "all" ||
+          question.difficulty === selectedDifficulty;
+
+        return classMatches && topicMatches && difficultyMatches;
+      });
+
+      if (previousId !== undefined && visibleIds.includes(previousId)) {
+        currentPosition = visibleIds.indexOf(previousId);
+      } else {
+        currentPosition = 0;
+      }
+
+      renderAll();
+    }
+
+    function renderAll() {
+      updateStats();
+      renderQuestion();
+      renderMap();
+
+      document.getElementById("showingCount").textContent =
+        `Showing ${visibleIds.length} of ${totalQuestions} questions`;
+    }
+
+    function renderQuestion() {
+      if (visibleIds.length === 0) {
+        questionView.hidden = true;
+        emptyState.hidden = false;
+        questionCount.textContent = "No matching questions";
+        serialNumber.textContent = "—";
+        previousButton.disabled = true;
+        nextButton.disabled = true;
+        return;
+      }
+
+      questionView.hidden = false;
+      emptyState.hidden = true;
+
+      const id = visibleIds[currentPosition];
+      const question = questions[id];
+      const savedAnswer = answers[id];
+
+      questionCount.textContent =
+        `Question ${currentPosition + 1} of ${visibleIds.length}`;
+      serialNumber.textContent = `Q${id + 1}`;
+      gradeTag.textContent = question.grade;
+      topicTag.textContent = question.topic;
+      difficultyTag.textContent = question.difficulty;
+      difficultyTag.className =
+        `tag difficulty ${question.difficulty.toLowerCase()}`;
+      questionText.textContent = question.question;
+      sourceLine.textContent = `Reference: ${question.source}`;
+
+      optionsBox.innerHTML = "";
+
+      question.options.forEach((optionText, optionIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.disabled = Boolean(savedAnswer);
+        button.setAttribute(
+          "aria-pressed",
+          savedAnswer && savedAnswer.selected === optionIndex ? "true" : "false"
+        );
+
+        if (savedAnswer && optionIndex === question.answer) {
+          button.classList.add("correct");
+        } else if (savedAnswer && optionIndex === savedAnswer.selected) {
+          button.classList.add("incorrect");
+        }
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = String.fromCharCode(65 + optionIndex);
+
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent = optionText;
+
+        const mark = document.createElement("span");
+        mark.className = "option-mark";
+
+        if (savedAnswer && optionIndex === question.answer) {
+          mark.textContent = "✓";
+        } else if (savedAnswer && optionIndex === savedAnswer.selected) {
+          mark.textContent = "×";
+        }
+
+        button.append(letter, text, mark);
+        button.addEventListener("click", () => chooseAnswer(id, optionIndex));
+        optionsBox.appendChild(button);
+      });
+
+      if (savedAnswer) {
+        feedback.hidden = false;
+        feedback.className =
+          `feedback ${savedAnswer.correct ? "good" : "bad"}`;
+
+        const heading = document.createElement("strong");
+        heading.textContent = savedAnswer.correct ? "Correct!" : "Not quite.";
+
+        const explanation = document.createElement("p");
+        explanation.textContent = savedAnswer.correct
+          ? question.explanation
+          : `Correct answer: ${question.options[question.answer]}. ${question.explanation}`;
+
+        feedback.replaceChildren(heading, explanation);
+      } else {
+        feedback.hidden = true;
+        feedback.className = "feedback";
+        feedback.replaceChildren();
+      }
+
+      previousButton.disabled = currentPosition === 0;
+      nextButton.disabled = currentPosition === visibleIds.length - 1;
+    }
+
+    function renderMap() {
+      questionMap.innerHTML = "";
+
+      visibleIds.forEach((id, position) => {
+        const button = document.createElement("button");
+        const savedAnswer = answers[id];
+
+        button.type = "button";
+        button.className = "map-button";
+        button.textContent = String(id + 1);
+        button.title = `Question ${id + 1}: ${questions[id].topic}`;
+
+        if (position === currentPosition) {
+          button.classList.add("current");
+        }
+
+        if (savedAnswer) {
+          button.classList.add(savedAnswer.correct ? "correct" : "wrong");
+        }
+
+        button.addEventListener("click", () => {
+          currentPosition = position;
+          renderAll();
+        });
+
+        questionMap.appendChild(button);
+      });
+    }
+
+    function updateStats() {
+      const answeredCount = answers.filter(Boolean).length;
+      const correctCount = answers.filter(
+        (answer) => answer && answer.correct
+      ).length;
+      const remainingCount = totalQuestions - answeredCount;
+      const accuracy = answeredCount
+        ? Math.round((correctCount / answeredCount) * 100)
+        : 0;
+
+      document.getElementById("answeredLabel").textContent =
+        `${answeredCount} / ${totalQuestions} answered`;
+      document.getElementById("accuracyLabel").textContent =
+        `${accuracy}% correct`;
+      document.getElementById("answeredStat").textContent = answeredCount;
+      document.getElementById("correctStat").textContent = correctCount;
+      document.getElementById("remainingStat").textContent = remainingCount;
+      document.getElementById("progressFill").style.width =
+        `${(answeredCount / totalQuestions) * 100}%`;
+    }
+
+    function chooseAnswer(questionId, optionIndex) {
+      if (answers[questionId]) return;
+
+      answers[questionId] = {
+        selected: optionIndex,
+        correct: optionIndex === questions[questionId].answer
+      };
+
+      renderAll();
+
+      if (answers.every(Boolean)) {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      const answeredCount = answers.filter(Boolean).length;
+      const correctCount = answers.filter(
+        (answer) => answer && answer.correct
+      ).length;
+      const remainingCount = totalQuestions - answeredCount;
+      const summaryBox = document.getElementById("summaryBox");
+
+      document.getElementById("summaryTitle").textContent =
+        remainingCount === 0 ? "Practice complete!" : "Practice summary";
+
+      document.getElementById("summaryText").textContent =
+        `Correct: ${correctCount} out of ${answeredCount} answered. ` +
+        (remainingCount === 0
+          ? "You have answered every question."
+          : `${remainingCount} question${remainingCount === 1 ? "" : "s"} still to try.`);
+
+      summaryBox.hidden = false;
+    }
+
+    previousButton.addEventListener("click", () => {
+      if (currentPosition > 0) {
+        currentPosition -= 1;
+        renderAll();
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (currentPosition < visibleIds.length - 1) {
+        currentPosition += 1;
+        renderAll();
+      }
+    });
+
+    classFilter.addEventListener("change", applyFilters);
+    topicFilter.addEventListener("change", applyFilters);
+    difficultyFilter.addEventListener("change", applyFilters);
+
+    shuffleButton.addEventListener("click", () => {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+
+      visibleIds = [];
+      currentPosition = 0;
+      applyFilters();
+    });
+
+    resetButton.addEventListener("click", () => {
+      answers = Array(totalQuestions).fill(null);
+      order = questions.map((_, index) => index);
+      currentPosition = 0;
+
+      classFilter.value = "all";
+      topicFilter.value = "all";
+      difficultyFilter.value = "all";
+      document.getElementById("summaryBox").hidden = true;
+
+      visibleIds = [];
+      applyFilters();
+    });
+
+    finishButton.addEventListener("click", showSummary);
+
+    applyFilters();
+  </script>
+</body>
+</html>

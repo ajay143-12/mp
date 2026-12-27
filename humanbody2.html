@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Body–2 | NCERT Classes 8–10</title>
+
+  <style>
+    :root {
+      --ink: #1d2a44;
+      --muted: #68758c;
+      --blue: #3478e5;
+      --blue-dark: #215fc4;
+      --line: #e4eaf3;
+      --green: #18885c;
+      --green-soft: #e7f7ef;
+      --red: #c74646;
+      --red-soft: #fff0ef;
+      --shadow: 0 16px 42px rgba(40, 65, 105, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 0%, #eaf3ff 0, transparent 31rem),
+        linear-gradient(180deg, #f6f9ff 0%, #f7f8fc 45%, #f2f5fa 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 30px auto 42px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 52px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      background: linear-gradient(125deg, #e7f3ff 0%, #e8edff 53%, #f1edff 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -55px;
+      bottom: -160px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(86, 122, 201, 0.12);
+      border-radius: 50%;
+      content: "";
+      box-shadow:
+        0 0 0 34px rgba(86, 122, 201, 0.035),
+        0 0 0 70px rgba(86, 122, 201, 0.025);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      color: #4269a7;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4c87e8;
+      box-shadow: 0 0 0 5px rgba(76, 135, 232, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      color: #172640;
+      font-size: clamp(2.2rem, 6vw, 4.1rem);
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+
+    h1 span {
+      color: #3877db;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: #52627d;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      line-height: 1.7;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    .hero-chip {
+      padding: 8px 12px;
+      border: 1px solid rgba(71, 108, 176, 0.15);
+      border-radius: 999px;
+      color: #385c96;
+      background: rgba(255, 255, 255, 0.64);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    main {
+      margin-top: 22px;
+    }
+
+    .scope-note {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border: 1px solid #dce7f9;
+      border-radius: 17px;
+      color: #405473;
+      background: #f0f6ff;
+      line-height: 1.55;
+    }
+
+    .scope-icon {
+      display: grid;
+      flex: 0 0 27px;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: #5388dc;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .scope-note strong {
+      color: #244b85;
+    }
+
+    .filter-card,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-card {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(155px, 0.75fr);
+      gap: 13px;
+      align-items: end;
+      margin-bottom: 20px;
+      padding: 18px;
+    }
+
+    .filter-field label {
+      display: block;
+      margin: 0 0 7px;
+      color: #596880;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .filter-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 36px 10px 12px;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fbfcfe;
+      cursor: pointer;
+    }
+
+    .filter-field select:focus {
+      border-color: #77a4eb;
+      box-shadow: 0 0 0 3px rgba(74, 132, 225, 0.14);
+    }
+
+    .showing-count {
+      align-self: center;
+      justify-self: end;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-card {
+      min-width: 0;
+      padding: clamp(20px, 3vw, 30px);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .question-count {
+      margin: 0 0 11px;
+      color: #77839a;
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #48617f;
+      background: #f0f4f9;
+      font-size: 0.73rem;
+      font-weight: 750;
+    }
+
+    .tag.grade {
+      color: #385f9f;
+      background: #eaf2ff;
+    }
+
+    .tag.topic {
+      color: #62549a;
+      background: #f0edff;
+    }
+
+    .tag.difficulty.easy {
+      color: #14734d;
+      background: #e7f7ef;
+    }
+
+    .tag.difficulty.moderate {
+      color: #9b6716;
+      background: #fff4dc;
+    }
+
+    .serial {
+      display: grid;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid #dce8fb;
+      border-radius: 15px;
+      color: #3972cd;
+      background: #f0f6ff;
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .question-text {
+      margin: 0 0 21px;
+      color: #1b2942;
+      font-size: clamp(1.15rem, 2.5vw, 1.48rem);
+      letter-spacing: -0.02em;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      width: 100%;
+      min-height: 57px;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border: 1px solid #e1e7f0;
+      border-radius: 14px;
+      color: #33425c;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+
+    .option:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #93b4ec;
+      background: #f8fbff;
+    }
+
+    .option:focus-visible,
+    .nav-button:focus-visible,
+    .map-button:focus-visible,
+    .utility-button:focus-visible {
+      outline: 3px solid rgba(65, 126, 223, 0.28);
+      outline-offset: 2px;
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: grid;
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 9px;
+      color: #64738b;
+      background: #f0f3f8;
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .option-mark {
+      flex: 0 0 22px;
+      color: transparent;
+      font-size: 1rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .option.correct {
+      border-color: #83d3aa;
+      color: #166a49;
+      background: var(--green-soft);
+    }
+
+    .option.correct .option-letter {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .option.correct .option-mark {
+      color: var(--green);
+    }
+
+    .option.incorrect {
+      border-color: #f0a09b;
+      color: #9c3030;
+      background: var(--red-soft);
+    }
+
+    .option.incorrect .option-letter {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .option.incorrect .option-mark {
+      color: var(--red);
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      line-height: 1.55;
+    }
+
+    .feedback.good {
+      border-color: #c5ead5;
+      color: #236647;
+      background: #effaf4;
+    }
+
+    .feedback.bad {
+      border-color: #f1d0ce;
+      color: #813d3a;
+      background: #fff6f5;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .feedback p {
+      margin: 0;
+      font-size: 0.93rem;
+    }
+
+    .source-line {
+      margin-top: 15px;
+      color: #8490a2;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 25px;
+      padding-top: 19px;
+      border-top: 1px solid #edf0f5;
+    }
+
+    .nav-button,
+    .utility-button {
+      min-height: 43px;
+      padding: 10px 15px;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      color: #40516c;
+      background: #fff;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-button:hover:not(:disabled),
+    .utility-button:hover {
+      transform: translateY(-1px);
+      border-color: #a9c2e9;
+      background: #f5f9ff;
+    }
+
+    .nav-button.primary,
+    .utility-button.primary {
+      border-color: var(--blue);
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .nav-button.primary:hover:not(:disabled),
+    .utility-button.primary:hover {
+      border-color: var(--blue-dark);
+      background: var(--blue-dark);
+    }
+
+    .nav-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      border: 1px dashed #cbd7e8;
+      border-radius: 16px;
+      color: var(--muted);
+      background: #fafcff;
+      text-align: center;
+    }
+
+    .side-column {
+      display: grid;
+      gap: 17px;
+    }
+
+    .side-card {
+      padding: 20px;
+    }
+
+    .side-title {
+      margin: 0 0 15px;
+      color: #24334d;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      color: #6d7b91;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      overflow: hidden;
+      height: 10px;
+      border-radius: 999px;
+      background: #edf1f7;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4c91ea, #5d76dc);
+      transition: width 0.25s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .stat {
+      padding: 11px 8px;
+      border-radius: 12px;
+      background: #f6f8fc;
+      text-align: center;
+    }
+
+    .stat-value {
+      display: block;
+      color: #273752;
+      font-size: 1.08rem;
+      font-weight: 850;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 3px;
+      color: #7b8799;
+      font-size: 0.69rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .map-button {
+      min-width: 0;
+      aspect-ratio: 1 / 1;
+      border: 1px solid #e1e7f0;
+      border-radius: 10px;
+      color: #617089;
+      background: #fafbfd;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .map-button:hover {
+      border-color: #8aafe9;
+    }
+
+    .map-button.current {
+      outline: 2px solid #4c87e8;
+      outline-offset: 1px;
+      color: #245ba7;
+      background: #eaf2ff;
+    }
+
+    .map-button.correct {
+      border-color: #b9e5cb;
+      color: #16734b;
+      background: #eaf8f0;
+    }
+
+    .map-button.wrong {
+      border-color: #f0c5c1;
+      color: #a33b37;
+      background: #fff0ee;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 13px;
+      color: #7c8799;
+      font-size: 0.72rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d9e0eb;
+    }
+
+    .legend-dot.green {
+      background: #42b67b;
+    }
+
+    .legend-dot.red {
+      background: #dc6962;
+    }
+
+    .utility-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .utility-button {
+      padding-inline: 9px;
+      font-size: 0.82rem;
+    }
+
+    .utility-button.full {
+      grid-column: 1 / -1;
+    }
+
+    .summary-box {
+      padding: 19px;
+      border: 1px solid #d8e5fc;
+      border-radius: 17px;
+      color: #36537f;
+      background: linear-gradient(140deg, #f0f6ff, #f7f5ff);
+    }
+
+    .summary-box h2 {
+      margin: 0 0 7px;
+      color: #244c85;
+      font-size: 1rem;
+    }
+
+    .summary-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 15px 4px 0;
+      color: #78859a;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    footer strong {
+      color: #50627e;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .side-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .summary-box {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .page {
+        width: min(100% - 20px, 600px);
+        margin-top: 10px;
+      }
+
+      .hero {
+        border-radius: 22px;
+      }
+
+      .filter-card {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+      }
+
+      .showing-count {
+        justify-self: start;
+        text-align: left;
+      }
+
+      .side-column {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-box {
+        grid-column: auto;
+      }
+
+      .quiz-card {
+        padding: 18px;
+      }
+
+      .question-header {
+        margin-bottom: 19px;
+      }
+
+      .map-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+
+      .nav-button {
+        padding-inline: 12px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .filter-card {
+        grid-template-columns: 1fr;
+      }
+
+      .showing-count {
+        align-self: start;
+      }
+
+      .map-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .nav-controls {
+        gap: 8px;
+      }
+
+      .nav-button {
+        padding-inline: 9px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          NCERT-only practice · Classes VIII–X
+        </p>
+
+        <h1>Human Body<span> – 2</span></h1>
+
+        <p class="hero-description">
+          Practise questions on supporting tissues, the human eye, animal and human
+          reproduction, reproductive health, and diseases.
+        </p>
+
+        <div class="hero-chips">
+          <span class="hero-chip">50 fresh MCQs</span>
+          <span class="hero-chip">Easy to moderate</span>
+          <span class="hero-chip">Instant explanations</span>
+          <span class="hero-chip">Works offline</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="scope-note">
+        <span class="scope-icon" aria-hidden="true">i</span>
+        <div>
+          <strong>Scope note:</strong> NCERT Classes 8–10 do not have one chapter
+          titled <em>Human Body–2</em>. This set uses related topics from
+          <em>Tissues</em>, <em>The Human Eye and the Colourful World</em>,
+          <em>Reproduction in Animals</em>, <em>How do Organisms Reproduce?</em>,
+          and <em>Why Do We Fall Ill?</em> It avoids Class 11-level content.
+        </div>
+      </div>
+
+      <section class="filter-card" aria-label="Question filters">
+        <div class="filter-field">
+          <label for="classFilter">NCERT class</label>
+          <select id="classFilter">
+            <option value="all">All classes</option>
+            <option value="Class VIII">Class VIII</option>
+            <option value="Class IX">Class IX</option>
+            <option value="Class X">Class X</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="topicFilter">Topic</label>
+          <select id="topicFilter">
+            <option value="all">All topics</option>
+            <option value="Supporting tissues">Supporting tissues</option>
+            <option value="Human eye &amp; vision">Human eye &amp; vision</option>
+            <option value="Animal reproduction">Animal reproduction</option>
+            <option value="Human reproduction">Human reproduction</option>
+            <option value="Reproductive health">Reproductive health</option>
+            <option value="Health &amp; disease">Health &amp; disease</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="difficultyFilter">Difficulty</label>
+          <select id="difficultyFilter">
+            <option value="all">All levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Moderate">Moderate</option>
+          </select>
+        </div>
+
+        <div class="showing-count" id="showingCount" aria-live="polite"></div>
+      </section>
+
+      <div class="main-grid">
+        <section class="panel quiz-card" aria-label="Human body quiz">
+          <div class="question-header">
+            <div>
+              <p class="question-count" id="questionCount">Question 1 of 50</p>
+              <div class="tag-row">
+                <span class="tag grade" id="gradeTag"></span>
+                <span class="tag topic" id="topicTag"></span>
+                <span class="tag difficulty easy" id="difficultyTag"></span>
+              </div>
+            </div>
+
+            <div class="serial" id="serialNumber" aria-label="Question number">Q1</div>
+          </div>
+
+          <div id="questionView">
+            <h2 class="question-text" id="questionText"></h2>
+            <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            <div class="source-line" id="sourceLine"></div>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            No questions match those filters. Try changing one of the selections above.
+          </div>
+
+          <div class="nav-controls">
+            <button class="nav-button" id="previousButton" type="button">← Previous</button>
+            <button class="nav-button primary" id="nextButton" type="button">Next →</button>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel side-card" aria-label="Quiz progress">
+            <h2 class="side-title">Your progress</h2>
+
+            <div class="progress-head">
+              <span id="answeredLabel">0 / 50 answered</span>
+              <span id="accuracyLabel">0% correct</span>
+            </div>
+
+            <div class="progress-track" aria-label="Quiz completion">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat">
+                <span class="stat-value" id="answeredStat">0</span>
+                <span class="stat-label">Answered</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="correctStat">0</span>
+                <span class="stat-label">Correct</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="remainingStat">50</span>
+                <span class="stat-label">Left</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel side-card" aria-label="Question map">
+            <h2 class="side-title">Question map</h2>
+            <div class="map-grid" id="questionMap"></div>
+
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-dot"></span>Not answered</span>
+              <span class="legend-item"><span class="legend-dot green"></span>Correct</span>
+              <span class="legend-item"><span class="legend-dot red"></span>Incorrect</span>
+            </div>
+          </section>
+
+          <section class="panel side-card" aria-label="Quiz controls">
+            <h2 class="side-title">Quiz controls</h2>
+            <div class="utility-row">
+              <button class="utility-button" id="shuffleButton" type="button">Shuffle order</button>
+              <button class="utility-button" id="resetButton" type="button">Reset quiz</button>
+              <button class="utility-button primary full" id="finishButton" type="button">
+                View summary
+              </button>
+            </div>
+          </section>
+
+          <section class="summary-box" id="summaryBox" aria-live="polite" hidden>
+            <h2 id="summaryTitle">Practice summary</h2>
+            <p id="summaryText"></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <strong>Reference scope:</strong> NCERT Science topics for Classes VIII–X.
+      Chapter references appear with each question. These are original practice
+      questions, not official NCERT questions.
+    </footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        grade: "Class IX",
+        topic: "Supporting tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Bone is classified as which type of animal tissue?",
+        options: [
+          "Epithelial tissue",
+          "Connective tissue",
+          "Muscular tissue",
+          "Nervous tissue"
+        ],
+        answer: 1,
+        explanation: "Bone is a connective tissue that forms the framework of the body and supports it."
+      },
+      {
+        grade: "Class IX",
+        topic: "Supporting tissues",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which minerals are found in the hard matrix of bone?",
+        options: [
+          "Sodium and chlorine",
+          "Calcium and phosphorus",
+          "Iron and iodine",
+          "Potassium and sulphur"
+        ],
+        answer: 1,
+        explanation: "The hard matrix of bone contains calcium and phosphorus, which contribute to its strength."
+      },
+      {
+        grade: "Class IX",
+        topic: "Supporting tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which tissue is found in structures such as the nose, external ear, trachea and larynx?",
+        options: [
+          "Cartilage",
+          "Blood",
+          "Adipose tissue",
+          "Nervous tissue"
+        ],
+        answer: 0,
+        explanation: "Cartilage is a supportive tissue found in places such as the nose, ear, trachea and larynx."
+      },
+      {
+        grade: "Class IX",
+        topic: "Supporting tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which connective tissue connects a muscle to a bone?",
+        options: [
+          "Ligament",
+          "Tendon",
+          "Cartilage",
+          "Areolar tissue"
+        ],
+        answer: 1,
+        explanation: "A tendon connects muscle to bone."
+      },
+      {
+        grade: "Class IX",
+        topic: "Supporting tissues",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which connective tissue connects one bone to another bone?",
+        options: [
+          "Tendon",
+          "Ligament",
+          "Adipose tissue",
+          "Blood"
+        ],
+        answer: 1,
+        explanation: "A ligament connects bones to other bones."
+      },
+      {
+        grade: "Class IX",
+        topic: "Supporting tissues",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which description best matches a tendon?",
+        options: [
+          "Strong and inelastic",
+          "Soft and fluid",
+          "Strong and elastic",
+          "Thin and full of nerve cells"
+        ],
+        answer: 0,
+        explanation: "Tendons are strong and inelastic connective tissues that attach muscles to bones."
+      },
+      {
+        grade: "Class IX",
+        topic: "Supporting tissues",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which description best matches a ligament?",
+        options: [
+          "Strong and elastic",
+          "Strong and inelastic",
+          "Fluid and freely flowing",
+          "Made of muscle fibres"
+        ],
+        answer: 0,
+        explanation: "Ligaments connect bones and are strong but elastic."
+      },
+      {
+        grade: "Class IX",
+        topic: "Supporting tissues",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Tissues",
+        question: "Which connective tissue is found between the skin and muscles and can fill spaces inside organs?",
+        options: [
+          "Areolar tissue",
+          "Cartilage",
+          "Tendon",
+          "Blood"
+        ],
+        answer: 0,
+        explanation: "Areolar tissue is found between the skin and muscles, around blood vessels and nerves, and in spaces inside organs."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "Which transparent structure at the front of the eye refracts most of the incoming light?",
+        options: [
+          "Retina",
+          "Cornea",
+          "Iris",
+          "Optic nerve"
+        ],
+        answer: 1,
+        explanation: "The cornea is the transparent front surface of the eye and refracts most of the incoming light."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "Which part of the eye controls the size of the pupil?",
+        options: [
+          "Iris",
+          "Retina",
+          "Optic nerve",
+          "Cornea"
+        ],
+        answer: 0,
+        explanation: "The iris controls the size of the pupil and therefore helps regulate how much light enters the eye."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "What is the pupil?",
+        options: [
+          "The light-sensitive layer at the back of the eye",
+          "The opening in the iris through which light enters",
+          "The nerve connecting the eye to the brain",
+          "The transparent lens behind the retina"
+        ],
+        answer: 1,
+        explanation: "The pupil is the opening in the iris through which light enters the eye."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "Which structure focuses light onto the retina?",
+        options: [
+          "Eye lens",
+          "Iris",
+          "Optic nerve",
+          "Pupil"
+        ],
+        answer: 0,
+        explanation: "The eye lens focuses light so that an image forms on the retina."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "Where is the image formed inside the eye?",
+        options: [
+          "Cornea",
+          "Iris",
+          "Retina",
+          "Optic nerve"
+        ],
+        answer: 2,
+        explanation: "The image is formed on the light-sensitive retina at the back of the eye."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "What kind of image is formed on the retina by the eye lens?",
+        options: [
+          "Virtual and upright",
+          "Real and inverted",
+          "Virtual and enlarged",
+          "Real and upright"
+        ],
+        answer: 1,
+        explanation: "The eye lens forms a real and inverted image on the retina."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "Which muscles change the curvature of the eye lens?",
+        options: [
+          "Ciliary muscles",
+          "Muscles of the eyelid",
+          "Neck muscles",
+          "Muscles of the iris only"
+        ],
+        answer: 0,
+        explanation: "Ciliary muscles change the curvature of the eye lens and help adjust its focal length."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "What happens to the eye lens when it focuses on a nearby object?",
+        options: [
+          "It becomes more curved and its focal length decreases.",
+          "It becomes flat and its focal length increases.",
+          "It disappears from the eye.",
+          "It moves behind the retina."
+        ],
+        answer: 0,
+        explanation: "For a nearby object, the lens becomes more curved, decreasing its focal length so the image can focus on the retina."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "Myopia makes it difficult to see distant objects clearly. Which lens is used to correct it?",
+        options: [
+          "Convex lens",
+          "Concave lens",
+          "Plane glass",
+          "Cylindrical lens only"
+        ],
+        answer: 1,
+        explanation: "Myopia, or short-sightedness, is corrected using a concave lens."
+      },
+      {
+        grade: "Class X",
+        topic: "Human eye & vision",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · The Human Eye and the Colourful World",
+        question: "Hypermetropia makes it difficult to see nearby objects clearly. Which lens is used to correct it?",
+        options: [
+          "Concave lens",
+          "Convex lens",
+          "Plane mirror",
+          "No lens can correct it"
+        ],
+        answer: 1,
+        explanation: "Hypermetropia, or long-sightedness, is corrected using a convex lens."
+      },
+
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "What is the male reproductive cell in animals called?",
+        options: [
+          "Ovum",
+          "Sperm",
+          "Zygote",
+          "Embryo"
+        ],
+        answer: 1,
+        explanation: "The sperm is the male reproductive cell, or male gamete."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "What is the female reproductive cell in animals called?",
+        options: [
+          "Sperm",
+          "Ovum",
+          "Tadpole",
+          "Testis"
+        ],
+        answer: 1,
+        explanation: "The ovum, or egg, is the female reproductive cell."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "What is the fusion of a sperm and an ovum called?",
+        options: [
+          "Fertilisation",
+          "Budding",
+          "Metamorphosis",
+          "Implantation"
+        ],
+        answer: 0,
+        explanation: "Fertilisation is the fusion of the male and female gametes."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "What is the single cell formed immediately after fertilisation called?",
+        options: [
+          "Embryo",
+          "Zygote",
+          "Foetus",
+          "Tadpole"
+        ],
+        answer: 1,
+        explanation: "The cell formed by the fusion of sperm and ovum is called a zygote."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "What happens as a zygote develops?",
+        options: [
+          "It divides repeatedly and develops into an embryo.",
+          "It changes into a sperm.",
+          "It becomes a blood cell.",
+          "It immediately becomes an adult animal."
+        ],
+        answer: 0,
+        explanation: "The zygote divides repeatedly and develops into an embryo."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "How does fertilisation commonly take place in frogs?",
+        options: [
+          "Inside the lungs",
+          "Outside the body, usually in water",
+          "Inside the stomach",
+          "Inside the bones"
+        ],
+        answer: 1,
+        explanation: "Frogs commonly have external fertilisation, which takes place outside the body in water."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "Animals that lay eggs are called what?",
+        options: [
+          "Viviparous",
+          "Oviparous",
+          "Mammalian",
+          "Metamorphic"
+        ],
+        answer: 1,
+        explanation: "Oviparous animals lay eggs."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "Animals that give birth to young ones are called what?",
+        options: [
+          "Oviparous",
+          "Viviparous",
+          "Asexual",
+          "External"
+        ],
+        answer: 1,
+        explanation: "Viviparous animals give birth to young ones."
+      },
+      {
+        grade: "Class VIII",
+        topic: "Animal reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class VIII Science · Reproduction in Animals",
+        question: "What is the major change from a tadpole to an adult frog called?",
+        options: [
+          "Fertilisation",
+          "Metamorphosis",
+          "Implantation",
+          "Pollination"
+        ],
+        answer: 1,
+        explanation: "The major change in body form as a tadpole develops into an adult frog is called metamorphosis."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Which organs produce sperm in the human male reproductive system?",
+        options: [
+          "Ovaries",
+          "Testes",
+          "Uterus",
+          "Oviducts"
+        ],
+        answer: 1,
+        explanation: "The testes produce sperm and also secrete the male sex hormone testosterone."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Why are the testes located in the scrotum outside the main body cavity?",
+        options: [
+          "Sperm formation requires a temperature slightly lower than body temperature.",
+          "The testes need direct sunlight.",
+          "They must remain inside the urinary bladder.",
+          "The scrotum produces the ovum."
+        ],
+        answer: 0,
+        explanation: "The scrotum keeps the testes at a temperature slightly lower than body temperature, which is needed for sperm formation."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What is the function of the sperm ducts, or vas deferens?",
+        options: [
+          "They carry sperm towards the urethra.",
+          "They produce ova.",
+          "They connect the uterus to the vagina.",
+          "They store urine."
+        ],
+        answer: 0,
+        explanation: "The sperm ducts carry sperm from the testes towards the urethra."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What do the secretions from the prostate gland and seminal vesicles do?",
+        options: [
+          "They mix with sperm and provide fluid that helps nourish and transport them.",
+          "They produce eggs.",
+          "They form the uterine lining.",
+          "They filter wastes from the blood."
+        ],
+        answer: 0,
+        explanation: "These glandular secretions mix with sperm and provide a fluid medium that helps nourish and transport them."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Which organs produce ova in the human female reproductive system?",
+        options: [
+          "Ovaries",
+          "Testes",
+          "Ureters",
+          "Seminal vesicles"
+        ],
+        answer: 0,
+        explanation: "The ovaries produce ova and also secrete female sex hormones."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Which structures carry an ovum from an ovary towards the uterus?",
+        options: [
+          "Sperm ducts",
+          "Oviducts",
+          "Ureters",
+          "Bronchi"
+        ],
+        answer: 1,
+        explanation: "The oviducts, also called fallopian tubes, carry ova towards the uterus. Fertilisation usually occurs in an oviduct."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "In which organ does the human embryo develop?",
+        options: [
+          "Ovary",
+          "Uterus",
+          "Kidney",
+          "Urinary bladder"
+        ],
+        answer: 1,
+        explanation: "The developing embryo becomes implanted in the lining of the uterus."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What is the cervix?",
+        options: [
+          "The narrow lower part of the uterus that opens into the vagina",
+          "The organ that produces sperm",
+          "The tube that carries urine from a kidney",
+          "The outer covering of the ovum"
+        ],
+        answer: 0,
+        explanation: "The cervix is the narrow lower part of the uterus that opens into the vagina."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What is an important function of the placenta?",
+        options: [
+          "It helps exchange nutrients, oxygen and wastes between the mother and embryo.",
+          "It produces sperm.",
+          "It digests food in the mother's stomach.",
+          "It pumps blood from the embryo's lungs."
+        ],
+        answer: 0,
+        explanation: "The placenta helps supply nutrients and oxygen to the developing embryo and helps remove its waste products."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "What is implantation?",
+        options: [
+          "The attachment of the developing embryo to the lining of the uterus",
+          "The release of an ovum from an ovary",
+          "The movement of sperm through a sperm duct",
+          "The shedding of the uterine lining"
+        ],
+        answer: 0,
+        explanation: "Implantation is the attachment of the developing embryo to the lining of the uterus."
+      },
+      {
+        grade: "Class X",
+        topic: "Human reproduction",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "If the released egg is not fertilised, what usually happens to the thickened uterine lining?",
+        options: [
+          "It breaks down and is discharged during menstruation.",
+          "It becomes the placenta.",
+          "It changes into an ovary.",
+          "It produces sperm cells."
+        ],
+        answer: 0,
+        explanation: "If fertilisation does not occur, the thickened uterine lining breaks down and is discharged during menstruation."
+      },
+
+      {
+        grade: "Class X",
+        topic: "Reproductive health",
+        difficulty: "Easy",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Why are contraceptive methods used?",
+        options: [
+          "To help prevent pregnancy and plan or space births",
+          "To increase the number of gametes",
+          "To cause fertilisation",
+          "To treat every infectious disease"
+        ],
+        answer: 0,
+        explanation: "Contraceptive methods can help prevent unwanted pregnancy and allow people to plan or space births."
+      },
+      {
+        grade: "Class X",
+        topic: "Reproductive health",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "How can condoms help protect reproductive health?",
+        options: [
+          "They act as a barrier and can reduce the risk of pregnancy and some sexually transmitted infections.",
+          "They produce reproductive hormones.",
+          "They prevent every possible disease.",
+          "They stop the body from producing gametes permanently."
+        ],
+        answer: 0,
+        explanation: "Condoms are barrier methods that can help prevent pregnancy and reduce the risk of some sexually transmitted infections."
+      },
+      {
+        grade: "Class X",
+        topic: "Reproductive health",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "A Copper-T is an example of which type of contraceptive method?",
+        options: [
+          "An intrauterine device",
+          "A surgical method",
+          "A natural gamete",
+          "An antibiotic"
+        ],
+        answer: 0,
+        explanation: "Copper-T is an intrauterine device placed inside the uterus."
+      },
+      {
+        grade: "Class X",
+        topic: "Reproductive health",
+        difficulty: "Moderate",
+        source: "NCERT Class X Science · How do Organisms Reproduce?",
+        question: "Which pair gives examples of surgical contraception?",
+        options: [
+          "Vasectomy in males and tubectomy in females",
+          "Vaccination and antibiotics",
+          "Oviduct and uterus",
+          "Sperm and ovum"
+        ],
+        answer: 0,
+        explanation: "Vasectomy in males and tubectomy in females are surgical methods of contraception."
+      },
+
+      {
+        grade: "Class IX",
+        topic: "Health & disease",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What is generally true of an acute disease?",
+        options: [
+          "It lasts for a relatively short time.",
+          "It always lasts for a person's entire life.",
+          "It is never caused by an infection.",
+          "It cannot cause symptoms."
+        ],
+        answer: 0,
+        explanation: "Acute diseases generally last for a relatively short period."
+      },
+      {
+        grade: "Class IX",
+        topic: "Health & disease",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What is generally true of a chronic disease?",
+        options: [
+          "It lasts for a long time.",
+          "It always disappears within a few minutes.",
+          "It is always spread by mosquitoes.",
+          "It only affects plants."
+        ],
+        answer: 0,
+        explanation: "Chronic diseases last for a long time and may have long-term effects on a person's health."
+      },
+      {
+        grade: "Class IX",
+        topic: "Health & disease",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "What is an infectious disease?",
+        options: [
+          "A disease caused by an infectious agent that can spread between organisms",
+          "A condition that can never spread",
+          "A normal part of digestion",
+          "A type of connective tissue"
+        ],
+        answer: 0,
+        explanation: "Infectious diseases are caused by infectious agents and can spread from one organism to another."
+      },
+      {
+        grade: "Class IX",
+        topic: "Health & disease",
+        difficulty: "Easy",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which statement best describes a non-infectious disease?",
+        options: [
+          "It does not spread from one person to another like an infectious disease.",
+          "It is always carried by a mosquito.",
+          "It is always caused by a virus.",
+          "It can only affect the lungs."
+        ],
+        answer: 0,
+        explanation: "Non-infectious diseases do not spread from person to person in the way infectious diseases do."
+      },
+      {
+        grade: "Class IX",
+        topic: "Health & disease",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Malaria is caused by which type of disease-causing organism?",
+        options: [
+          "A protozoan",
+          "A plant",
+          "A vitamin deficiency",
+          "A fungus used in baking"
+        ],
+        answer: 0,
+        explanation: "Malaria is caused by the protozoan Plasmodium."
+      },
+      {
+        grade: "Class IX",
+        topic: "Health & disease",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Which mosquito transmits the malaria parasite to humans?",
+        options: [
+          "Female Anopheles mosquito",
+          "Male housefly",
+          "Honeybee",
+          "Silkworm moth"
+        ],
+        answer: 0,
+        explanation: "The malaria parasite is transmitted to humans by the bite of an infected female Anopheles mosquito."
+      },
+      {
+        grade: "Class IX",
+        topic: "Health & disease",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "Why do antibiotics not cure common viral infections such as the common cold?",
+        options: [
+          "Antibiotics act against bacteria, not viruses.",
+          "Viruses are larger than human cells.",
+          "Antibiotics only work in plants.",
+          "Viruses are made of bone tissue."
+        ],
+        answer: 0,
+        explanation: "Antibiotics act on processes found in bacteria, so they do not work against viruses."
+      },
+      {
+        grade: "Class IX",
+        topic: "Health & disease",
+        difficulty: "Moderate",
+        source: "NCERT Class IX Science · Why Do We Fall Ill?",
+        question: "How does vaccination help protect the body from a particular infectious disease?",
+        options: [
+          "It prepares the immune system to recognise and respond to the infectious agent.",
+          "It replaces the body's blood.",
+          "It prevents the body from making any immune response.",
+          "It works as a digestive enzyme."
+        ],
+        answer: 0,
+        explanation: "Vaccination helps the immune system recognise a disease-causing agent and prepare a response against it."
+      }
+    ];
+
+    const classFilter = document.getElementById("classFilter");
+    const topicFilter = document.getElementById("topicFilter");
+    const difficultyFilter = document.getElementById("difficultyFilter");
+
+    const questionCount = document.getElementById("questionCount");
+    const serialNumber = document.getElementById("serialNumber");
+    const gradeTag = document.getElementById("gradeTag");
+    const topicTag = document.getElementById("topicTag");
+    const difficultyTag = document.getElementById("difficultyTag");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const sourceLine = document.getElementById("sourceLine");
+    const questionView = document.getElementById("questionView");
+    const emptyState = document.getElementById("emptyState");
+    const questionMap = document.getElementById("questionMap");
+
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
+    const shuffleButton = document.getElementById("shuffleButton");
+    const resetButton = document.getElementById("resetButton");
+    const finishButton = document.getElementById("finishButton");
+
+    let answers = Array(questions.length).fill(null);
+    let order = questions.map((_, index) => index);
+    let visibleIds = [];
+    let currentPosition = 0;
+
+    function applyFilters() {
+      const previousId = visibleIds[currentPosition];
+      const selectedClass = classFilter.value;
+      const selectedTopic = topicFilter.value;
+      const selectedDifficulty = difficultyFilter.value;
+
+      visibleIds = order.filter((id) => {
+        const question = questions[id];
+
+        const classMatches =
+          selectedClass === "all" || question.grade === selectedClass;
+        const topicMatches =
+          selectedTopic === "all" || question.topic === selectedTopic;
+        const difficultyMatches =
+          selectedDifficulty === "all" ||
+          question.difficulty === selectedDifficulty;
+
+        return classMatches && topicMatches && difficultyMatches;
+      });
+
+      if (previousId !== undefined && visibleIds.includes(previousId)) {
+        currentPosition = visibleIds.indexOf(previousId);
+      } else {
+        currentPosition = 0;
+      }
+
+      renderAll();
+    }
+
+    function renderAll() {
+      updateStats();
+      renderQuestion();
+      renderMap();
+
+      document.getElementById("showingCount").textContent =
+        `Showing ${visibleIds.length} of ${questions.length} questions`;
+    }
+
+    function renderQuestion() {
+      if (visibleIds.length === 0) {
+        questionView.hidden = true;
+        emptyState.hidden = false;
+        questionCount.textContent = "No matching questions";
+        serialNumber.textContent = "—";
+        previousButton.disabled = true;
+        nextButton.disabled = true;
+        return;
+      }
+
+      questionView.hidden = false;
+      emptyState.hidden = true;
+
+      const id = visibleIds[currentPosition];
+      const question = questions[id];
+      const savedAnswer = answers[id];
+
+      questionCount.textContent =
+        `Question ${currentPosition + 1} of ${visibleIds.length}`;
+      serialNumber.textContent = `Q${id + 1}`;
+      gradeTag.textContent = question.grade;
+      topicTag.textContent = question.topic;
+      difficultyTag.textContent = question.difficulty;
+      difficultyTag.className =
+        `tag difficulty ${question.difficulty.toLowerCase()}`;
+      questionText.textContent = question.question;
+      sourceLine.textContent = `Reference: ${question.source}`;
+
+      optionsBox.innerHTML = "";
+
+      question.options.forEach((optionText, optionIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.disabled = Boolean(savedAnswer);
+        button.setAttribute(
+          "aria-pressed",
+          savedAnswer && savedAnswer.selected === optionIndex ? "true" : "false"
+        );
+
+        if (savedAnswer && optionIndex === question.answer) {
+          button.classList.add("correct");
+        } else if (savedAnswer && optionIndex === savedAnswer.selected) {
+          button.classList.add("incorrect");
+        }
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = String.fromCharCode(65 + optionIndex);
+
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent = optionText;
+
+        const mark = document.createElement("span");
+        mark.className = "option-mark";
+
+        if (savedAnswer && optionIndex === question.answer) {
+          mark.textContent = "✓";
+        } else if (savedAnswer && optionIndex === savedAnswer.selected) {
+          mark.textContent = "×";
+        }
+
+        button.append(letter, text, mark);
+        button.addEventListener("click", () => chooseAnswer(id, optionIndex));
+        optionsBox.appendChild(button);
+      });
+
+      if (savedAnswer) {
+        feedback.hidden = false;
+        feedback.className =
+          `feedback ${savedAnswer.correct ? "good" : "bad"}`;
+
+        const heading = document.createElement("strong");
+        heading.textContent = savedAnswer.correct ? "Correct!" : "Not quite.";
+
+        const explanation = document.createElement("p");
+        explanation.textContent = savedAnswer.correct
+          ? question.explanation
+          : `Correct answer: ${question.options[question.answer]}. ${question.explanation}`;
+
+        feedback.replaceChildren(heading, explanation);
+      } else {
+        feedback.hidden = true;
+        feedback.className = "feedback";
+        feedback.replaceChildren();
+      }
+
+      previousButton.disabled = currentPosition === 0;
+      nextButton.disabled = currentPosition === visibleIds.length - 1;
+    }
+
+    function renderMap() {
+      questionMap.innerHTML = "";
+
+      visibleIds.forEach((id, position) => {
+        const button = document.createElement("button");
+        const savedAnswer = answers[id];
+
+        button.type = "button";
+        button.className = "map-button";
+        button.textContent = String(id + 1);
+        button.title = `Question ${id + 1}: ${questions[id].topic}`;
+
+        if (position === currentPosition) {
+          button.classList.add("current");
+        }
+
+        if (savedAnswer) {
+          button.classList.add(savedAnswer.correct ? "correct" : "wrong");
+        }
+
+        button.addEventListener("click", () => {
+          currentPosition = position;
+          renderAll();
+        });
+
+        questionMap.appendChild(button);
+      });
+    }
+
+    function updateStats() {
+      const answeredCount = answers.filter(Boolean).length;
+      const correctCount = answers.filter(
+        (answer) => answer && answer.correct
+      ).length;
+      const remainingCount = questions.length - answeredCount;
+      const accuracy = answeredCount
+        ? Math.round((correctCount / answeredCount) * 100)
+        : 0;
+
+      document.getElementById("answeredLabel").textContent =
+        `${answeredCount} / ${questions.length} answered`;
+      document.getElementById("accuracyLabel").textContent =
+        `${accuracy}% correct`;
+      document.getElementById("answeredStat").textContent = answeredCount;
+      document.getElementById("correctStat").textContent = correctCount;
+      document.getElementById("remainingStat").textContent = remainingCount;
+      document.getElementById("progressFill").style.width =
+        `${(answeredCount / questions.length) * 100}%`;
+    }
+
+    function chooseAnswer(questionId, optionIndex) {
+      if (answers[questionId]) return;
+
+      answers[questionId] = {
+        selected: optionIndex,
+        correct: optionIndex === questions[questionId].answer
+      };
+
+      renderAll();
+
+      if (answers.every(Boolean)) {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      const answeredCount = answers.filter(Boolean).length;
+      const correctCount = answers.filter(
+        (answer) => answer && answer.correct
+      ).length;
+      const remainingCount = questions.length - answeredCount;
+      const summaryBox = document.getElementById("summaryBox");
+
+      document.getElementById("summaryTitle").textContent =
+        remainingCount === 0 ? "Practice complete!" : "Practice summary";
+
+      document.getElementById("summaryText").textContent =
+        `Correct: ${correctCount} out of ${answeredCount} answered. ` +
+        (remainingCount === 0
+          ? "You have answered every question."
+          : `${remainingCount} question${remainingCount === 1 ? "" : "s"} still to try.`);
+
+      summaryBox.hidden = false;
+    }
+
+    previousButton.addEventListener("click", () => {
+      if (currentPosition > 0) {
+        currentPosition -= 1;
+        renderAll();
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (currentPosition < visibleIds.length - 1) {
+        currentPosition += 1;
+        renderAll();
+      }
+    });
+
+    classFilter.addEventListener("change", applyFilters);
+    topicFilter.addEventListener("change", applyFilters);
+    difficultyFilter.addEventListener("change", applyFilters);
+
+    shuffleButton.addEventListener("click", () => {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+
+      visibleIds = [];
+      currentPosition = 0;
+      applyFilters();
+    });
+
+    resetButton.addEventListener("click", () => {
+      answers = Array(questions.length).fill(null);
+      order = questions.map((_, index) => index);
+      currentPosition = 0;
+
+      classFilter.value = "all";
+      topicFilter.value = "all";
+      difficultyFilter.value = "all";
+      document.getElementById("summaryBox").hidden = true;
+
+      visibleIds = [];
+      applyFilters();
+    });
+
+    finishButton.addEventListener("click", showSummary);
+
+    applyFilters();
+  </script>
+</body>
+</html>
